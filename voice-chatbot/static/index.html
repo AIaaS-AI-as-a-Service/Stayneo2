@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>실시간 음성 챗봇</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; background: #1a1a2e; color: #eee; display: flex; gap: 24px; justify-content: center; padding: 32px 16px; min-height: 100vh; }
+
+    #left { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    #avatarCanvas { border-radius: 16px; background: #fff; width: 640px; height: 640px; }
+    #vadBar { width: 200px; height: 8px; background: #333; border-radius: 4px; overflow: hidden; }
+    #vadFill { height: 100%; width: 0%; background: #2ecc71; transition: width 0.05s; }
+    #controls { display: flex; gap: 10px; }
+    button { padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; font-size: 0.95rem; }
+    #startBtn { background: #e94560; color: white; }
+    #startBtn.active { background: #2ecc71; }
+    #resetBtn { background: #444; color: white; }
+    #status { font-size: 0.82rem; color: #aaa; text-align: center; }
+
+    #right { display: flex; flex-direction: column; gap: 8px; width: 360px; }
+    h1 { font-size: 1.3rem; margin-bottom: 4px; }
+    #chat { background: #16213e; border-radius: 12px; padding: 14px; flex: 1; max-height: 620px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .msg { padding: 10px 14px; border-radius: 10px; max-width: 85%; word-break: break-word; font-size: 0.9rem; }
+    .user { background: #0f3460; align-self: flex-end; }
+    .bot  { background: #533483; align-self: flex-start; }
+  </style>
+</head>
+<body>
+
+<div id="left">
+  <canvas id="avatarCanvas" width="640" height="640"></canvas>
+  <div id="vadBar"><div id="vadFill"></div></div>
+  <div id="controls">
+    <button id="startBtn">▶ 대화 시작</button>
+    <button id="resetBtn">🔄 초기화</button>
+  </div>
+  <div id="status">서버 연결 중...</div>
+</div>
+
+<div id="right">
+  <h1>🎙️ 음성 챗봇</h1>
+  <div id="chat"></div>
+</div>
+
+<script>
+const canvas   = document.getElementById('avatarCanvas');
+const ctx      = canvas.getContext('2d');
+const startBtn = document.getElementById('startBtn');
+const resetBtn = document.getElementById('resetBtn');
+const statusEl = document.getElementById('status');
+const chat     = document.getElementById('chat');
+const vadFill  = document.getElementById('vadFill');
+
+// ── VAD 설정 ───────────────────────────────────
+const SILENCE_THRESHOLD = 0.01;
+const SILENCE_DURATION  = 1200;
+const MIN_SPEECH_MS     = 400;
+
+let ws;
+let isActive = false, isSpeaking = false;
+let silenceTimer = null, speechStart = 0;
+let stream, audioCtx, analyser, mediaRecorder;
+let audioChunks = [];
+let botResponding = false;
+
+let responseFrames = [];
+let responseAudio = null;
+
+// ── WebSocket ─────────────────────────────────
+function connect() {
+  ws = new WebSocket(`ws://${location.host}/ws`);
+  ws.binaryType = 'arraybuffer';
+  ws.onopen  = () => setStatus('연결됨. 대화 시작을 누르세요.');
+  ws.onclose = () => { setStatus('연결 끊김. 재연결...'); setTimeout(connect, 2000); };
+  ws.onmessage = onMessage;
+}
+
+let currentFps = 25;
+
+async function onMessage(e) {
+  if (e.data instanceof ArrayBuffer) {
+    const view = new Uint8Array(e.data);
+    const type = view[0];
+    const payload = e.data.slice(1);
+
+    if (type === 0x02) {
+      const blob = new Blob([payload], { type: 'image/jpeg' });
+      const bitmap = await createImageBitmap(blob);
+      responseFrames.push(bitmap);
+    } else if (type === 0x01) {
+      responseAudio = payload;
+    }
+    return;
+  }
+
+  const msg = JSON.parse(e.data);
+
+  if (msg.type === 'response') {
+    addMsg(msg.text, 'bot');
+    chat.scrollTop = chat.scrollHeight;
+    responseFrames = [];
+    responseAudio = null;
+    currentFps = msg.fps;
+
+  } else if (msg.type === 'transcript') {
+    addMsg(msg.text, 'user');
+
+  } else if (msg.type === 'status') {
+    const map = {
+      transcribing: '인식 중...',
+      generating: 'AI 응답 생성 중...',
+      processing: '영상 생성 중...',
+      no_speech: '다시 말씀해주세요.'
+    };
+    setStatus(map[msg.msg] || msg.msg);
+    if (msg.msg === 'no_speech') {
+      botResponding = false;
+      if (isActive) setTimeout(() => setStatus('듣는 중... (말씀하세요)'), 1500);
+    }
+
+  } else if (msg.type === 'done') {
+    playResponse();
+
+  } else if (msg.type === 'reset_ok') {
+    chat.innerHTML = '';
+
+  } else if (msg.type === 'error') {
+    setStatus('오류: ' + msg.msg);
+    botResponding = false;
+  }
+}
+
+// ── 응답 재생 ─────────────────────────────────
+function drawContain(bitmap) {
+  const scale = Math.min(canvas.width / bitmap.width, canvas.height / bitmap.height);
+  const dw = bitmap.width * scale;
+  const dh = bitmap.height * scale;
+  const dx = (canvas.width - dw) / 2;
+  const dy = (canvas.height - dh) / 2;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(bitmap, dx, dy, dw, dh);
+}
+
+async function playResponse() {
+  const frames = responseFrames;
+  const mp3 = responseAudio;
+  const fps = currentFps;
+  if (!frames.length) {
+    botResponding = false;
+    if (isActive) setStatus('듣는 중... (말씀하세요)');
+    return;
+  }
+
+  botResponding = true;
+  setStatus('AI 응답 재생 중...');
+
+  const actx = new AudioContext();
+  let audioBuf = null;
+  if (mp3) {
+    try { audioBuf = await actx.decodeAudioData(mp3.slice(0)); } catch(e) {}
+  }
+
+  const frameDuration = 1000 / fps;
+  const startTime = performance.now();
+
+  function drawFrame() {
+    const elapsed = performance.now() - startTime;
+    const idx = Math.min(Math.floor(elapsed / frameDuration), frames.length - 1);
+    if (frames[idx]) drawContain(frames[idx]);
+    if (idx < frames.length - 1) requestAnimationFrame(drawFrame);
+  }
+
+  const onDone = () => {
+    actx.close();
+    botResponding = false;
+    if (isActive) setStatus('듣는 중... (말씀하세요)');
+  };
+
+  if (audioBuf) {
+    const src = actx.createBufferSource();
+    src.buffer = audioBuf;
+    src.connect(actx.destination);
+    src.onended = onDone;
+    src.start();
+  } else {
+    setTimeout(onDone, frames.length * frameDuration);
+  }
+  requestAnimationFrame(drawFrame);
+}
+
+// ── VAD ───────────────────────────────────────
+function startVAD() {
+  analyser = audioCtx.createAnalyser();
+  analyser.fftSize = 512;
+  const src = audioCtx.createMediaStreamSource(stream);
+  src.connect(analyser);
+  const buf = new Float32Array(analyser.fftSize);
+
+  function tick() {
+    if (!isActive) return;
+    analyser.getFloatTimeDomainData(buf);
+    const rms = Math.sqrt(buf.reduce((s, v) => s + v * v, 0) / buf.length);
+    vadFill.style.width = Math.min(rms * 800, 100) + '%';
+
+    if (!botResponding && rms > SILENCE_THRESHOLD) {
+      if (!isSpeaking) {
+        isSpeaking = true;
+        speechStart = Date.now();
+        audioChunks = [];
+        mediaRecorder.start(100);
+        setStatus('말씀 중...');
+      }
+      clearTimeout(silenceTimer);
+      silenceTimer = setTimeout(onSilence, SILENCE_DURATION);
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+function onSilence() {
+  if (!isSpeaking) return;
+  const duration = Date.now() - speechStart;
+  isSpeaking = false;
+  mediaRecorder.stop();
+  if (duration < MIN_SPEECH_MS) {
+    setStatus('듣는 중... (말씀하세요)');
+  } else {
+    setStatus('전송 중...');
+  }
+}
+
+function getSupportedMimeType() {
+  const types = ['audio/webm', 'audio/mp4', 'audio/ogg', 'audio/wav'];
+  for (const type of types) {
+    if (MediaRecorder.isTypeSupported(type)) return type;
+  }
+  return '';
+}
+
+async function startListening() {
+  stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  audioCtx = new AudioContext();
+  const mimeType = getSupportedMimeType();
+  mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+  const actualMime = mediaRecorder.mimeType;
+
+  mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+  mediaRecorder.onstop = async () => {
+    if (!isActive) return;
+    const blob = new Blob(audioChunks, { type: actualMime });
+    // MIME 타입을 먼저 전송 후 오디오 전송
+    ws.send(JSON.stringify({ type: 'audio_mime', mime: actualMime }));
+    ws.send(await blob.arrayBuffer());
+    botResponding = true;
+  };
+  startVAD();
+  setStatus('듣는 중... (말씀하세요)');
+}
+
+function stopListening() {
+  isActive = false;
+  isSpeaking = false;
+  clearTimeout(silenceTimer);
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  if (audioCtx) audioCtx.close();
+  vadFill.style.width = '0%';
+  setStatus('대화 중지됨');
+}
+
+// ── 버튼 ──────────────────────────────────────
+startBtn.addEventListener('click', async () => {
+  if (!isActive) {
+    isActive = true;
+    startBtn.textContent = '⏹ 중지';
+    startBtn.classList.add('active');
+    await startListening();
+  } else {
+    startBtn.textContent = '▶ 대화 시작';
+    startBtn.classList.remove('active');
+    stopListening();
+  }
+});
+
+resetBtn.addEventListener('click', () => {
+  ws.send(JSON.stringify({ type: 'reset' }));
+  chat.innerHTML = '';
+});
+
+// ── 채팅 UI ───────────────────────────────────
+let currentBotDiv = null;
+function addMsg(text, cls) {
+  const div = document.createElement('div');
+  div.className = `msg ${cls}`;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  return div;
+}
+function finishBot() { currentBotDiv = null; }
+function setStatus(msg) { statusEl.textContent = msg; }
+
+// 초기 캔버스 - 흰 배경만
+ctx.fillStyle = '#fff';
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+connect();
+</script>
+</body>
+</html>

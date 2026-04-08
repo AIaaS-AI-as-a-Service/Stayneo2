@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+openai
+openai-whisper
+TTS
+soundfile
+numpy
+python-multipart

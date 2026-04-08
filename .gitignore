@@ -1,0 +1,44 @@
+# 모델 가중치 (용량이 크므로 제외)
+*.pth
+*.bin
+*.ckpt
+*.pt
+
+# 결과물
+MuseTalk/results/
+
+# 오디오/영상 샘플 (선택적으로 제외)
+# MuseTalk/data/
+
+# Python 캐시
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# 가상환경
+.venv/
+venv/
+env/
+
+# 환경변수 파일
+.env
+.env.*
+*.env
+
+# 에디터
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# 로그
+*.log
