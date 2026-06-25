@@ -16,13 +16,21 @@ class LLMEngine:
         self.history: list[dict] = []
         self.system_prompt = "당신은 친절한 AI 어시스턴트입니다. 간결하고 자연스러운 한국어로 대답하세요. 대답은 1-2문장 이내로 간결하게 대답하세요."
 
-    def stream(self, user_text: str) -> Iterator[str]:
+    def stream(self, user_text: str, context: str = None) -> Iterator[str]:
         """
         사용자 텍스트 입력 → GPT 스트리밍 응답 (문장 단위로 yield)
+        context: RAG로 검색된 참고 답변 (있을 때만 시스템 프롬프트에 추가)
         """
         self.history.append({"role": "user", "content": user_text})
 
-        messages = [{"role": "system", "content": self.system_prompt}] + self.history
+        system = self.system_prompt
+        if context:
+            system += (
+                "\n\n아래는 유사한 질문에 대한 참고 답변입니다. "
+                "관련 질문이면 이를 바탕으로 답변하세요:\n" + context
+            )
+
+        messages = [{"role": "system", "content": system}] + self.history
 
         stream = self.client.chat.completions.create(
             model=self.model,

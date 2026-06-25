@@ -16,7 +16,7 @@ import numpy as np
 import torch
 from pydub import AudioSegment
 
-MUSETALK_ROOT = '/home/yj-go/workspace/26y_musetalk/MuseTalk'
+MUSETALK_ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'MuseTalk')
 sys.path.insert(0, MUSETALK_ROOT)
 
 logger = logging.getLogger(__name__)

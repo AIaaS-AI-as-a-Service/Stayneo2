@@ -8,6 +8,9 @@ import json
 import logging
 import os
 from concurrent.futures import ThreadPoolExecutor
+from dotenv import load_dotenv
+
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
@@ -16,6 +19,7 @@ from stt import STTEngine
 from llm import LLMEngine
 from tts import TTSEngine
 from musetalk_engine import MuseTalkEngine
+from rag import RAGEngine
 
 logging.basicConfig(
     level=logging.INFO,
@@ -33,17 +37,20 @@ DEVICE = "cuda"
 
 # 아바타 설정
 AVATAR_ID = "custom_image"
-AVATAR_VIDEO = "/home/yj-go/workspace/26y_musetalk/voice-chatbot/static/image2_cropped.mp4"
+AVATAR_VIDEO = os.path.join(CHATBOT_ROOT, "static", "image2_cropped.mp4")
 
 stt_engine: STTEngine = None
 tts_engine: TTSEngine = None
 musetalk_engine: MuseTalkEngine = None
+rag_engine: RAGEngine = None
 executor = ThreadPoolExecutor(max_workers=2)
+
+RAG_PATH = os.path.join(CHATBOT_ROOT, "rag.txt")
 
 
 @app.on_event("startup")
 async def startup():
-    global stt_engine, tts_engine, musetalk_engine
+    global stt_engine, tts_engine, musetalk_engine, rag_engine
     loop = asyncio.get_event_loop()
     logger.info("모델 로딩 시작...")
 
@@ -51,6 +58,8 @@ async def startup():
         executor, lambda: STTEngine(model_size="small", device=DEVICE)
     )
     tts_engine = TTSEngine(api_key=OPENAI_API_KEY)
+    if os.path.exists(RAG_PATH):
+        rag_engine = RAGEngine(RAG_PATH)
 
     musetalk_engine = await loop.run_in_executor(
         executor, lambda: MuseTalkEngine(device=DEVICE)
@@ -94,6 +103,9 @@ async def websocket_endpoint(ws: WebSocket):
                     pass
                 continue
 
+            if message.get("type") == "websocket.disconnect":
+                break
+
             audio_bytes = message.get("bytes")
             if not audio_bytes:
                 logger.warning(f"알 수 없는 메시지: {list(message.keys())}")
@@ -112,9 +124,11 @@ async def websocket_endpoint(ws: WebSocket):
             await ws.send_json({"type": "transcript", "text": text})
             await ws.send_json({"type": "status", "msg": "generating"})
 
-            # 2. GPT 전체 응답 수집
+            # 2. RAG 컨텍스트 검색 후 GPT 응답 수집
+            rag_context = rag_engine.retrieve(text) if rag_engine else None
+
             def _collect_llm():
-                return " ".join(llm.stream(text)).strip()
+                return " ".join(llm.stream(text, context=rag_context)).strip()
 
             full_text = await loop.run_in_executor(executor, _collect_llm)
 

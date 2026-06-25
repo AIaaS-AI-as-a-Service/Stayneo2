@@ -303,9 +303,17 @@ function addMsg(text, cls) {
 function finishBot() { currentBotDiv = null; }
 function setStatus(msg) { statusEl.textContent = msg; }
 
-// 초기 캔버스 - 흰 배경만
-ctx.fillStyle = '#fff';
-ctx.fillRect(0, 0, canvas.width, canvas.height);
+// 초기 캔버스 - 아바타 이미지
+const initImg = new Image();
+initImg.onload = () => {
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const scale = Math.min(canvas.width / initImg.width, canvas.height / initImg.height);
+  const dw = initImg.width * scale;
+  const dh = initImg.height * scale;
+  ctx.drawImage(initImg, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+};
+initImg.src = '/static/image.png';
 
 connect();
 </script>
