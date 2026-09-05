@@ -9,6 +9,7 @@ import glob
 import io
 import logging
 import pickle
+import random
 import tempfile
 
 import cv2
@@ -29,6 +30,7 @@ class MuseTalkEngine:
         self.batch_size = batch_size
         self.weight_dtype = torch.float16
         self.avatar = None
+        self.stock_clips: list[list[bytes]] = []
         self._load_models()
 
     def _load_models(self):
@@ -242,3 +244,52 @@ class MuseTalkEngine:
             jpeg_frames.append(bytes(buf))
 
         return jpeg_frames, audio_duration
+
+    def has_stock_talking_cache(self, avatar_id: str) -> bool:
+        avatar_base = os.path.join(MUSETALK_ROOT, "results", "v15", "avatars", avatar_id)
+        return os.path.exists(os.path.join(avatar_base, "stock_talking.pkl"))
+
+    def prepare_stock_talking(self, avatar_id: str, phrase_mp3s: list[bytes]):
+        """여러 문장으로 실제 립싱크를 한 번씩 돌려 '말하는' 스톡 클립을 만들고 캐싱한다.
+        실시간 응답에서는 stock_frames_for_duration()으로 이 클립들을 재사용해
+        매 응답마다의 GPU 추론을 건너뛴다 (최초 1회, 이후 캐시 사용)."""
+        avatar_base = os.path.join(MUSETALK_ROOT, "results", "v15", "avatars", avatar_id)
+        cache_path = os.path.join(avatar_base, "stock_talking.pkl")
+
+        if os.path.exists(cache_path):
+            with open(cache_path, "rb") as f:
+                self.stock_clips = pickle.load(f)
+            logger.info(f"스톡 토킹 클립 캐시 로드: {len(self.stock_clips)}개")
+            return
+
+        logger.info(f"스톡 토킹 클립 생성 시작: {len(phrase_mp3s)}개")
+        self.stock_clips = []
+        for mp3 in phrase_mp3s:
+            frames, _ = self.audio_to_frames(mp3)
+            if frames:
+                self.stock_clips.append(frames)
+
+        os.makedirs(avatar_base, exist_ok=True)
+        with open(cache_path, "wb") as f:
+            pickle.dump(self.stock_clips, f)
+        logger.info(f"스톡 토킹 클립 생성 완료: {len(self.stock_clips)}개")
+
+    def stock_frames_for_duration(self, duration_s: float) -> list[bytes]:
+        """스톡 클립 하나를 무작위로 골라 필요한 길이만큼 왕복(ping-pong) 루프로
+        늘리거나 잘라서 반환한다. GPU 추론 없이 즉시 반환된다."""
+        if not self.stock_clips:
+            raise RuntimeError("prepare_stock_talking()을 먼저 호출하세요.")
+
+        clip = random.choice(self.stock_clips)
+        n = len(clip)
+        target = max(1, round(duration_s * self.fps))
+        if n == 1:
+            return [clip[0]] * target
+
+        period = 2 * (n - 1)  # 앞→뒤→앞으로 왕복하는 한 주기 길이
+        result = []
+        for i in range(target):
+            pos = i % period
+            idx = pos if pos < n else period - pos
+            result.append(clip[idx])
+        return result

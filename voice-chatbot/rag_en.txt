@@ -1,0 +1,1208 @@
+[
+  {
+    "id": "3000",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (checkin)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What time is check-in available today?\n**F:** Can I check in if I arrive after 11 PM?"
+      },
+      {
+        "from": "assistant",
+        "value": "Yes, if you inform us in advance about your late arrival, we can assist with check-in after 11 PM. If you provide an approximate arrival time, we will hold the room without a no-show charge, and you can check in directly at the front desk or kiosk upon arrival."
+      }
+    ]
+  },
+  {
+    "id": "3001",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (checkin)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** I forgot my reservation number. Can I still check in?\n**F:** What information should I provide?"
+      },
+      {
+        "from": "assistant",
+        "value": "You can share at least two of the following: the name of the reservation holder, stay dates, or contact number. If you made the reservation through an online channel, mentioning the name of the site can also help us assist you more quickly."
+      }
+    ]
+  },
+  {
+    "id": "3002",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (checkin)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Is a deposit required at check-in?\n**F:** Can I pay the deposit in cash?"
+      },
+      {
+        "from": "assistant",
+        "value": "Yes, the deposit can be paid in both cash and card. If you choose to pay in cash, we will return it immediately after checking the room's condition at checkout. For card authorization, a cancellation of the authorization will occur after checkout."
+      }
+    ]
+  },
+  {
+    "id": "3003",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (checkin)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Do I need to register my vehicle for parking at check-in as well?\n**F:** I forgot my vehicle number. Can I tell you later?"
+      },
+      {
+        "from": "assistant",
+        "value": "Yes, you can proceed with the check-in first and inform us of the vehicle number when you remember it. However, parking discounts or free parking will only apply after the vehicle number is registered, so it is advisable to provide it as soon as possible."
+      }
+    ]
+  },
+  {
+    "id": "3004",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (checkin)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** I want to pay separately with a friend. Can we divide the payment at check-in?\n**F:** Is it okay to split the payment with two cards?"
+      },
+      {
+        "from": "assistant",
+        "value": "Yes, even if the room rate is the same, you can split the payment across two or more cards. Just let us know the amount each person will cover at check-in, and we will assist with the split payment accordingly."
+      }
+    ]
+  },
+  {
+    "id": "3005",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (checkin)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** I would like to add breakfast before check-in. When is the best time to do that?\n**F:** Does adding it on-site increase the fee?"
+      },
+      {
+        "from": "assistant",
+        "value": "Some promotional rates may be cheaper with advance reservation, but for most standard rates, you can add breakfast at check-in for the same fee. We will provide you with the exact rate based on the notice at check-in."
+      }
+    ]
+  },
+  {
+    "id": "3006",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (checkin)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** I booked two rooms under the same name. How should I check in?\n**F:** How many keys can I receive for each room?"
+      },
+      {
+        "from": "assistant",
+        "value": "We usually provide 1 to 2 card keys per room, and if you need additional keys, we can check if that's possible at the hotel. It will also be more convenient if you register each guest’s room usage during check-in."
+      }
+    ]
+  },
+  {
+    "id": "3007",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (checkin)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** If I arrive with my dog, do I need to inform you at check-in?\n**F:** Will there be any additional fees or documents required?"
+      },
+      {
+        "from": "assistant",
+        "value": "According to the hotel's pet policy, there may be additional charges or restrictions on pet access. Generally, we check the weight, number, and vaccination status of pets, and some hotels may require a signed agreement, so please follow the instructions at check-in."
+      }
+    ]
+  },
+  {
+    "id": "3008",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (checkin)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** I would like to use the day-use service only today; is the check-in process different?\n**F:** What are the check-in and check-out times?"
+      },
+      {
+        "from": "assistant",
+        "value": "For day-use, check-in is available from the specified start time listed in the package, and check-out is typically restricted to before the evening. The times may vary depending on your reservation, so please refer to the confirmation document for the applicable check-in and check-out times."
+      }
+    ]
+  },
+  {
+    "id": "3009",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (checkin)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** If I am going to be significantly late, will my check-in be automatically canceled?\n**F:** How can I maintain my reservation in that case?"
+      },
+      {
+        "from": "assistant",
+        "value": "If your arrival is delayed, please inform us in advance of your reservation name, stay date, and approximate arrival time, and we will hold your room. If you do not contact us and do not arrive by midnight, some rate plans may be automatically canceled, so we recommend reaching out if you're running late."
+      }
+    ]
+  },
+  {
+    "id": "4000",
+    "task": "newblanc_intro",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_intro)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What kind of hotel is New Blanc?"
+      },
+      {
+        "from": "assistant",
+        "value": "New Blanc Central Myeongdong is a newly established domestic brand hotel created to embody the meanings of 'New' (unique new design and service) and 'Blanc' (a pure and clean new start)."
+      }
+    ]
+  },
+  {
+    "id": "4001",
+    "task": "newblanc_intro",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_intro)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What are the main features of New Blanc Hotel?"
+      },
+      {
+        "from": "assistant",
+        "value": "New Blanc Central Myeongdong aims to provide the best value from a customer's perspective, going beyond the framework of traditional chain hotels. It is optimally located between Myeongdong and Dongdaemun, allowing easy access to shopping, tourism, and business at attractions such as Dongdaemun, Myeongdong, Cheonggyecheon, and Namsan via public transport. With a total of 182 rooms, it meets a variety of customer needs. Additionally, it is situated in a quad area with access to four subway lines and direct access to the airport bus."
+      }
+    ]
+  },
+  {
+    "id": "4002",
+    "task": "newblanc_intro",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_intro)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What does the name 'New Blanc' mean?"
+      },
+      {
+        "from": "assistant",
+        "value": "'New Blanc' is a combination of 'New' and 'Blanc', symbolizing a new design and a pure and clean start."
+      }
+    ]
+  },
+  {
+    "id": "4003",
+    "task": "newblanc_intro",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_intro)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What is the design concept of New Blanc Hotel?"
+      },
+      {
+        "from": "assistant",
+        "value": "New Blanc Central Myeongdong offers a comfortable and luxurious atmosphere through its differentiated design and services."
+      }
+    ]
+  },
+  {
+    "id": "4004",
+    "task": "newblanc_hotel_info",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_hotel_info)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** How many rooms does Hotel New Blanc have and what is its size?"
+      },
+      {
+        "from": "assistant",
+        "value": "New Blanc Central Myeongdong has a total of 182 rooms, spanning from the basement level 2 to the 18th floor."
+      }
+    ]
+  },
+  {
+    "id": "4005",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_location)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What are the main facilities available?"
+      },
+      {
+        "from": "assistant",
+        "value": "We offer a variety of facilities including a restaurant, banquet hall, lounge, cafe, coin laundry, shared kitchen, rooftop, and fitness center."
+      }
+    ]
+  },
+  {
+    "id": "4006",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_location)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What are the parking facilities at Hotel New Blanc?"
+      },
+      {
+        "from": "assistant",
+        "value": "We offer a total of 22 parking spaces, of which 21 are mechanical parking and the remaining 1 is a self-parking space."
+      }
+    ]
+  },
+  {
+    "id": "4007",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_location)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What are the elevator facilities like?"
+      },
+      {
+        "from": "assistant",
+        "value": "We have a total of four elevators; two serve the B1 to 18th floors, one serves the B2 to 18th floors, and one serves the B2 to the 1st floor."
+      }
+    ]
+  },
+  {
+    "id": "4008",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_location)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** How many floors does the hotel have?"
+      },
+      {
+        "from": "assistant",
+        "value": "New Blanc Central Myeongdong consists of a total of 21 floors, from B2 to the 19th floor."
+      }
+    ]
+  },
+  {
+    "id": "4009",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_location)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Please let me know the main tourist attractions near New Blanc Hotel."
+      },
+      {
+        "from": "assistant",
+        "value": "New Blanc Central Myeongdong is located between Myeongdong and Dongdaemun, surrounded by a variety of tourist attractions."
+      }
+    ]
+  },
+  {
+    "id": "4010",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_location)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Where is Hotel New Blanc located?"
+      },
+      {
+        "from": "assistant",
+        "value": "New Blanc Central Myeongdong is located at 70-2 Yeogwan-dong, Jung-gu, Seoul (20 Changgyeonggung-ro)."
+      }
+    ]
+  },
+  {
+    "id": "4011",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_location)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** How can I get to the hotel by subway?"
+      },
+      {
+        "from": "assistant",
+        "value": "New Blanc Central Myeongdong is located at 70-2 Yegwan-dong, Jung-gu, Seoul, on Changyeonggung-ro 20, and is about a 5-minute walk from Exit 9 of Euljiro 4-ga Station, which is served by Subway Lines 2 and 5. Using this station makes it convenient to reach the hotel."
+      }
+    ]
+  },
+  {
+    "id": "4012",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_location)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** How can I get to Hotel New Blanc from the airport?"
+      },
+      {
+        "from": "assistant",
+        "value": "New Blanc Central Myeongdong is located at 70-2 Yeogwan-dong, Jung-gu, Seoul (20 Changgyeonggung-ro)."
+      }
+    ]
+  },
+  {
+    "id": "4013",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_location)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What is the way to get from Incheon Airport to Hotel New Blanc?"
+      },
+      {
+        "from": "assistant",
+        "value": "New Blanc Central Myeongdong is located at 70-2 Yeogwan-dong, Jung-gu, Seoul (20 Changgyeonggung-ro) and is about a 2-minute walk from the Deoksu Middle School stop on bus number 6015. The journey takes approximately 90 minutes."
+      }
+    ]
+  },
+  {
+    "id": "4014",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_location)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What is the way to get from Gimpo Airport to Hotel New Blanc?"
+      },
+      {
+        "from": "assistant",
+        "value": "New Blanc Central Myeongdong is located at 70-2 Yeogwondong, Jung-gu, Seoul, (20 Changgyonggung-ro), and is about a 5-minute walk from exit 9 of Euljiro 4-ga Station on subway line 5, taking approximately 50 minutes to reach."
+      }
+    ]
+  },
+  {
+    "id": "4015",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_location)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What is the way to Hotel New Blanc?"
+      },
+      {
+        "from": "assistant",
+        "value": "By subway: Take line 2 or 5 to Euljiro 4-ga station, exit 9, and it's a 5-minute walk from there. \nFrom Incheon Airport: Take bus 6015 and get off in front of Jung-gu Office, Deoksu Middle School, which is a 2-minute walk away, taking about 90 minutes in total.\nFrom Gimpo Airport: Take line 5 subway to Euljiro 4-ga station, exit 9, and it’s a 5-minute walk from there, taking about 50 minutes in total."
+      }
+    ]
+  },
+  {
+    "id": "4016",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_room)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Could you please describe the Luxury Casual room?"
+      },
+      {
+        "from": "assistant",
+        "value": "The Luxury Casual room is divided into Standard King and Standard Twin. \nWhich room type information do you need?"
+      }
+    ]
+  },
+  {
+    "id": "4017",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_room)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Could you please describe the Standard King room?"
+      },
+      {
+        "from": "assistant",
+        "value": "The Standard King room features a King bed measuring 1,800x2,000, providing a spacious sleeping area for the best sleep experience.\nDetailed information about the Standard King room is as follows:\n75-inch TV\nHigh-Speed Wi-Fi\nWindow\nKing Size\n1,800x2,000 Super Comfort Mattress (5 Star Spec)\n500TC 80x80 fabric linens\nGoose down bedding\nIndividual cooling/heating\nFloor heating in winter\nSafe\nMini fridge (with complimentary bottled water)\nAmenities (Shampoo/Conditioner/Face & Body)"
+      }
+    ]
+  },
+  {
+    "id": "4018",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_room)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Could you please describe the Standard Twin room?"
+      },
+      {
+        "from": "assistant",
+        "value": "The Standard Twin room consists of two beds measuring 1,000x2,000, providing a cozy space layout for guest satisfaction.\nDetailed information about the Standard Twin room is as follows:\n75-inch TV\nHigh-Speed Wi-Fi\nWindow\n2 Single Beds\nSize 1,000x2,000 Super Comfort Mattress (5 Star Spec)\n500TC 80x80 fabric linens\nGoose down bedding\nIndividual cooling/heating\nFloor heating in winter\nSafe\nMini fridge (with complimentary bottled water)\nAmenities (Shampoo/Conditioner/Face & Body)"
+      }
+    ]
+  },
+  {
+    "id": "4019",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_room)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Could you please describe the Luxury Suite room?"
+      },
+      {
+        "from": "assistant",
+        "value": "The Luxury Suite room is categorized into Handicap Suite, Family Suite, Balcony King Suite, Balcony Family Suite, and Quad Suite.\nWhich room type information do you need?"
+      }
+    ]
+  },
+  {
+    "id": "4020",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_room)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Could you please describe the Handicap Suite room?"
+      },
+      {
+        "from": "assistant",
+        "value": "The Handicap Suite room features a King bed measuring 1,800x2,000, designed for maximum comfort.\nDetailed information about the Handicap Suite is as follows:\n75-inch TV\nHigh-Speed Wi-Fi\nWindow\nKing Size\n1,800x2,000 Super Comfort Mattress (5 Star Spec)\n500TC 80x80 fabric linens\nGoose down bedding\nIndividual cooling/heating\nFloor heating in winter\nSafe\nMini fridge (with complimentary bottled water)\nAmenities (Shampoo/Conditioner/Face & Body)"
+      }
+    ]
+  },
+  {
+    "id": "4021",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_room)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Could you please describe the Family Suite room?"
+      },
+      {
+        "from": "assistant",
+        "value": "The Family Suite room consists of a King Bed and a Single Bed, accommodating a family of three.\nDetailed information about the Family Suite is as follows:\n75-inch TV\nHigh-Speed Wi-Fi\nWindow\n1 King + 1 Single\n500TC 80x80 fabric linens\nGoose down bedding\nIndividual cooling/heating\nFloor heating in winter\nSafe\nMini fridge (with complimentary bottled water)\nAmenities (Shampoo/Conditioner/Face & Body)"
+      }
+    ]
+  },
+  {
+    "id": "4022",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_room)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Could you please describe the Balcony King Suite room?"
+      },
+      {
+        "from": "assistant",
+        "value": "The Balcony King Suite features a terrace of the same size as the room and a King bed measuring 1,800x2,000, allowing for a spacious sleeping area for the best sleep experience.\nDetailed information about the Balcony King Suite is as follows:\n75-inch TV\nHigh-Speed Wi-Fi\nWindow\nKing Size\n1,800x2,000 Super Comfort Mattress (5 Star Spec)\n500TC 80x80 fabric linens\nGoose down bedding\nIndividual cooling/heating\nFloor heating in winter\nSafe\nMini fridge (with complimentary bottled water)\nAmenities (Shampoo/Conditioner/Face & Body)\nBalcony & Outside Bathtub"
+      }
+    ]
+  },
+  {
+    "id": "4023",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_room)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Could you please describe the Balcony Family Suite room?"
+      },
+      {
+        "from": "assistant",
+        "value": "The Balcony Family Suite consists of a King Bed and a Single Bed, accommodating a family of three.\nDetailed information about the Balcony Family Suite is as follows:\n75-inch TV\nReplace\nReplace\nHigh-Speed Wi-Fi\nWindow\n1 King + 1 Single\n500TC 80x80 fabric linens\nGoose down bedding\nIndividual cooling/heating\nFloor heating in winter\nSafe\nMini fridge (with complimentary bottled water)\nAmenities (Shampoo/Conditioner/Face & Body)\nBalcony & Outside Bathtub"
+      }
+    ]
+  },
+  {
+    "id": "4024",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_room)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Could you please describe the Quad Suite room?"
+      },
+      {
+        "from": "assistant",
+        "value": "The Quad Suite consists of a King Bed and a Single Bed, accommodating a family of three.\nDetailed information about the Quad Suite is as follows:\n75-inch TV\nHigh-Speed Wi-Fi\nWindow\n1 King + 1 Single\n500TC 80x80 fabric linens\nGoose down bedding\nIndividual cooling/heating\nFloor heating in winter\nSafe\nMini fridge (with complimentary bottled water)\nAmenities (Shampoo/Conditioner/Face & Body)"
+      }
+    ]
+  },
+  {
+    "id": "4025",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_room)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Please describe the Luxury Economy room."
+      },
+      {
+        "from": "assistant",
+        "value": "The Luxury Economy room is divided into Studio Double and Studio Single."
+      }
+    ]
+  },
+  {
+    "id": "4026",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_room)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Which room type would you like information about?"
+      },
+      {
+        "from": "assistant",
+        "value": "The Studio Double consists of a Double Bed (1,660x1,950) and is available at a reasonable price. Detailed information about the Studio Double is as follows: 75-inch TV, High Speed Wifi internet, Window, King Size, 1,800x2,000 Super Comfort Mattress (5 Star Spec), 500TC 80x80 Cotton Linen, Goose Down Bedding, Individual Heating/Cooling, Underfloor Heating in winter, Safe, Mini Fridge (with complimentary water), Amenities (Shampoo/Conditioner/Face & Body)."
+      }
+    ]
+  },
+  {
+    "id": "4027",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_room)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Please describe the Studio Single room."
+      },
+      {
+        "from": "assistant",
+        "value": "The Studio Single consists of a King Bed (1,800x2,000) that offers a spacious sleeping area for a restful night. Detailed information about the Studio Single is as follows: 75-inch TV, High Speed Wifi internet, Window, King Size, 1,800x2,000 Super Comfort Mattress (5 Star Spec), 500TC 80x80 Cotton Linen, Goose Down Bedding, Individual Heating/Cooling, Underfloor Heating in winter, Safe, Mini Fridge (with complimentary water), Amenities (Shampoo/Conditioner/Face & Body)."
+      }
+    ]
+  },
+  {
+    "id": "4028",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_room)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Is smoking allowed in the room?"
+      },
+      {
+        "from": "assistant",
+        "value": "All rooms are non-smoking. We enforce a non-smoking policy to provide guests with a pleasant and healthy accommodation environment."
+      }
+    ]
+  },
+  {
+    "id": "4029",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_room)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Are there special rooms for disabled guests?"
+      },
+      {
+        "from": "assistant",
+        "value": "Yes, there are. The Handicap Suite is spacious, measuring 21㎡ with a King Bed, designed to ensure comfort for all guests. Facilities for disabled guests include: 75-inch TV, High Speed Wifi internet, Window, King Size, 1,800x2,000 Super Comfort Mattress (5 Star Spec), 500TC 80x80 Cotton Linen, Goose Down Bedding, Individual Heating/Cooling, Underfloor Heating in winter, Safe, Mini Fridge (with complimentary water), Amenities (Shampoo/Conditioner/Face & Body)."
+      }
+    ]
+  },
+  {
+    "id": "4030",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_room)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What kind of bed and bedding products are used?"
+      },
+      {
+        "from": "assistant",
+        "value": "The 'New Blanc Signature Loft', developed in collaboration with Simmons, provides an unprecedented comfort the moment you lie down. We use 80x80 cotton, 500TC linen, and Hungarian goose down bedding for the best sleep experience."
+      }
+    ]
+  },
+  {
+    "id": "4031",
+    "task": "newblanc_hotel_info",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_hotel_info)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Are basic toiletries like shampoo and body wash provided in the bathroom?"
+      },
+      {
+        "from": "assistant",
+        "value": "Yes, we provide ACQUA DI PARMA premium Shampoo, Conditioner, Body, and Face products."
+      }
+    ]
+  },
+  {
+    "id": "4032",
+    "task": "newblanc_hotel_info",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_hotel_info)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Is there a TV in the room?"
+      },
+      {
+        "from": "assistant",
+        "value": "There is a 75-inch flat smart TV available, allowing you to use the room like a movie theater."
+      }
+    ]
+  },
+  {
+    "id": "4033",
+    "task": "newblanc_hotel_info",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_hotel_info)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What features does the shower facility in the room have?"
+      },
+      {
+        "from": "assistant",
+        "value": "The shower facility is of high quality, allowing you to wash away your fatigue completely."
+      }
+    ]
+  },
+  {
+    "id": "4034",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_room)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What rooms have an outdoor bathtub?"
+      },
+      {
+        "from": "assistant",
+        "value": "The rooms that feature an outdoor bathtub are the Balcony King Suite and the Balcony Family Suite."
+      }
+    ]
+  },
+  {
+    "id": "4035",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What is the F&B Outlet?"
+      },
+      {
+        "from": "assistant",
+        "value": "The F&B Outlet offers a variety of spaces where guests can enjoy meals and beverages in a comfortable setting. Designed with a sophisticated and cozy interior, it is the perfect place to spend leisure time or hold business meetings."
+      }
+    ]
+  },
+  {
+    "id": "4036",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What are the operating hours of Nosh Restaurant?"
+      },
+      {
+        "from": "assistant",
+        "value": "Nosh Restaurant operates daily from 6:30 AM to 10:00 AM and has seating for up to 60 guests."
+      }
+    ]
+  },
+  {
+    "id": "4037",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What kind of food is offered at Nosh Restaurant?"
+      },
+      {
+        "from": "assistant",
+        "value": "Nosh Restaurant provides a breakfast buffet made with fresh ingredients. You can enjoy freshly baked bread, seasonal fruits, coffee, tea, and detox drinks to start your day healthily and energetically."
+      }
+    ]
+  },
+  {
+    "id": "4038",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Where is Nosh Restaurant located?"
+      },
+      {
+        "from": "assistant",
+        "value": "Nosh Restaurant is located on the basement level of the hotel. It operates daily from 6:30 AM to 10:00 AM and has seating for up to 60 guests."
+      }
+    ]
+  },
+  {
+    "id": "4039",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What services are available at Café Pick & Go?"
+      },
+      {
+        "from": "assistant",
+        "value": "Café Pick & Go is a Grab & Go style lobby lounge where you can quickly enjoy light snacks, coffee, and beverages. It's a convenient space to grab drinks and snacks on the go."
+      }
+    ]
+  },
+  {
+    "id": "4040",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Where is Café Pick & Go located?"
+      },
+      {
+        "from": "assistant",
+        "value": "Café Pick & Go is located on the second floor of the hotel and is also utilized for VIP check-in and comfortable relaxation."
+      }
+    ]
+  },
+  {
+    "id": "4041",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What are the operating hours of Café Pick & Go?"
+      },
+      {
+        "from": "assistant",
+        "value": "Café Pick & Go operates daily from 6:00 AM to 10:00 PM."
+      }
+    ]
+  },
+  {
+    "id": "4042",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** How many people can the 18th-floor banquet hall accommodate?"
+      },
+      {
+        "from": "assistant",
+        "value": "The 18th-floor banquet hall can accommodate up to 50 people and can be arranged in a school-type seating layout, making it suitable for various events such as corporate gatherings, banquets, and seminars."
+      }
+    ]
+  },
+  {
+    "id": "4043",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Is the 18th-floor banquet hall available without a reservation?"
+      },
+      {
+        "from": "assistant",
+        "value": "The 18th-floor banquet hall is available through prior reservation. If you wish to make a reservation, please contact the hotel front desk or the booking department, and we will guide you through the reservation process according to your event date and requirements."
+      }
+    ]
+  },
+  {
+    "id": "4044",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What facilities does the hotel offer?"
+      },
+      {
+        "from": "assistant",
+        "value": "The hotel's main amenities are located on the basement level and the 19th floor, offering the following services: Shared Kitchen: Available daily from 11:00 AM to 10:00 PM, space rental is available for a fee with prior reservation. It's a space where guests can cook and experience K-food culture, and Pot Parties can also be arranged for group guests. Coin Laundry: A paid laundry facility operated 24 hours, convenient for long-term guests or travelers needing to do simple laundry. Fitness Center: Operated 24 hours, providing a private exercise space that is always kept clean for a comfortable workout environment. Roof Garden: An open outdoor space on the 19th floor available for guests to enjoy freely while taking in the panoramic view. Prior reservation is required for any events. Operating hours may vary according to hotel policies, so please check before use."
+      }
+    ]
+  },
+  {
+    "id": "4045",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What are the operating hours of the shared kitchen?"
+      },
+      {
+        "from": "assistant",
+        "value": "The shared kitchen is open daily from 11 AM to 10 PM, and space rental is available for a fee with prior reservation."
+      }
+    ]
+  },
+  {
+    "id": "4046",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Where is the shared kitchen located?"
+      },
+      {
+        "from": "assistant",
+        "value": "The shared kitchen is located on the basement level of the hotel, operating daily from 11 AM to 10 PM. Here, guests can enjoy cooking K-Food themselves using convenient cooking facilities and share food culture with customers from various nationalities. A Pot Party is also available for groups."
+      }
+    ]
+  },
+  {
+    "id": "4047",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Where is the coin laundry located?"
+      },
+      {
+        "from": "assistant",
+        "value": "The coin laundry is located on the basement level of the hotel and operates 24 hours. It is a paid service convenient for long-stay guests or those who want to wash a few clothing items during their travels."
+      }
+    ]
+  },
+  {
+    "id": "4048",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What are the operating hours of the coin laundry?"
+      },
+      {
+        "from": "assistant",
+        "value": "The coin laundry is located on the basement level of the hotel and operates 24 hours."
+      }
+    ]
+  },
+  {
+    "id": "4049",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Where is the fitness center located?"
+      },
+      {
+        "from": "assistant",
+        "value": "The fitness center is located on the basement level of the hotel, providing a dedicated space for simple exercises and operating 24 hours. Although small, it can be used privately and is always kept clean for a comfortable workout experience."
+      }
+    ]
+  },
+  {
+    "id": "4050",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What are the operating hours of the fitness center?"
+      },
+      {
+        "from": "assistant",
+        "value": "The fitness center is located on the basement level of the hotel, providing a dedicated space for simple exercises and operating 24 hours."
+      }
+    ]
+  },
+  {
+    "id": "4051",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What kind of space is the roof garden?"
+      },
+      {
+        "from": "assistant",
+        "value": "The roof garden is an open space located on the 19th floor of the hotel, allowing guests to enjoy a panoramic view. It is generally available for guests to use freely, and can be utilized as a private outdoor space when rented out."
+      }
+    ]
+  },
+  {
+    "id": "4052",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** How can I rent the roof garden?"
+      },
+      {
+        "from": "assistant",
+        "value": "To rent the roof garden, prior reservation is required. It is provided as a cozy outdoor space for special events or gatherings."
+      }
+    ]
+  },
+  {
+    "id": "4053",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** What are the operating hours of the roof garden?"
+      },
+      {
+        "from": "assistant",
+        "value": "The operating hours of the roof garden may vary according to hotel policy. If you wish to use it, please contact the hotel to confirm the exact operating hours."
+      }
+    ]
+  },
+  {
+    "id": "4054",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Can I use the roof garden?"
+      },
+      {
+        "from": "assistant",
+        "value": "Yes, the roof garden is a space that guests can use freely and is available to visit at any time during its open hours. However, please check with the hotel beforehand as operating hours may vary based on hotel policy."
+      }
+    ]
+  },
+  {
+    "id": "4055",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Where is the Roof Garden located?"
+      },
+      {
+        "from": "assistant",
+        "value": "The Roof Garden is located on the 19th floor of the hotel and offers a space to enjoy a panoramic view of Seoul."
+      }
+    ]
+  },
+  {
+    "id": "4056",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel (newblanc_facility)."
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Is there a lounge?"
+      },
+      {
+        "from": "assistant",
+        "value": "The Executive Lounge is a space available for guests, featuring an open view of Namsan, the city center, and Inwangsan. Here, you can enjoy complimentary coffee, tea, and snacks while engaging in workations or meetings and conversations."
+      }
+    ]
+  }
+]

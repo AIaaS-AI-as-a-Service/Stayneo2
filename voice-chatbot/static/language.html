@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Blanc Hotel</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: sans-serif; background: #1a1a2e; color: #eee;
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 36px; padding: 32px 16px;
+    }
+    h1 { font-size: 1.6rem; text-align: center; }
+    .sub { color: #aaa; font-size: 0.95rem; text-align: center; max-width: 480px; line-height: 1.5; }
+    #langGrid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+      width: 100%; max-width: 480px;
+    }
+    .langBtn {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      background: #16213e; border: 2px solid transparent; border-radius: 16px;
+      padding: 28px 12px; cursor: pointer; color: #eee; text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .langBtn:hover { border-color: #533483; background: #1c2b4f; }
+    .flag { font-size: 2.8rem; line-height: 1; }
+    .langName { font-size: 1.05rem; font-weight: 600; }
+    .greeting { font-size: 0.85rem; color: #aaa; }
+  </style>
+</head>
+<body>
+  <h1>🏨 New Blanc Central Myeongdong</h1>
+  <div class="sub">언어를 선택해주세요 · Please select your language<br>言語を選択してください · 请选择您的语言</div>
+
+  <div id="langGrid">
+    <a class="langBtn" href="/chat?lang=ko">
+      <span class="flag">🇰🇷</span>
+      <span class="langName">한국어</span>
+      <span class="greeting">환영합니다, 무엇을 도와드릴까요?</span>
+    </a>
+    <a class="langBtn" href="/chat?lang=en">
+      <span class="flag">🇺🇸</span>
+      <span class="langName">English</span>
+      <span class="greeting">Welcome! How can we help you?</span>
+    </a>
+    <a class="langBtn" href="/chat?lang=ja">
+      <span class="flag">🇯🇵</span>
+      <span class="langName">日本語</span>
+      <span class="greeting">ようこそ！ご用件は何ですか？</span>
+    </a>
+    <a class="langBtn" href="/chat?lang=zh">
+      <span class="flag">🇨🇳</span>
+      <span class="langName">简体中文</span>
+      <span class="greeting">欢迎！有什么可以帮您？</span>
+    </a>
+  </div>
+</body>
+</html>

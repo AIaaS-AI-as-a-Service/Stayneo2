@@ -43,3 +43,10 @@ Thumbs.db
 
 # 로그
 *.log
+
+# 평가 결과 산출물 (재실행하면 다시 생성됨)
+eval_results*.json
+eval_reservations_results.json
+
+# RAG 임베딩 캐시 (rag.txt 내용 해시로 자동 재생성됨)
+*.embcache.pkl

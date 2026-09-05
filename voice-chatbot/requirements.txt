@@ -1,8 +1,7 @@
 fastapi
 uvicorn[standard]
 openai
-openai-whisper
-TTS
+faster-whisper
 soundfile
 numpy
 python-multipart

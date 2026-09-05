@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <title>실시간 음성 챗봇</title>
+  <title id="pageTitle">실시간 음성 챗봇</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: sans-serif; background: #1a1a2e; color: #eee; display: flex; gap: 24px; justify-content: center; padding: 32px 16px; min-height: 100vh; }
@@ -20,10 +20,19 @@
 
     #right { display: flex; flex-direction: column; gap: 8px; width: 360px; }
     h1 { font-size: 1.3rem; margin-bottom: 4px; }
-    #chat { background: #16213e; border-radius: 12px; padding: 14px; flex: 1; max-height: 620px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    #chat { background: #16213e; border-radius: 12px; padding: 14px; flex: 1; max-height: 560px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
     .msg { padding: 10px 14px; border-radius: 10px; max-width: 85%; word-break: break-word; font-size: 0.9rem; }
     .user { background: #0f3460; align-self: flex-end; }
     .bot  { background: #533483; align-self: flex-start; }
+
+    #textForm { display: flex; gap: 8px; }
+    #textInput { flex: 1; min-width: 0; padding: 12px 14px; border: none; border-radius: 8px; background: #16213e; color: #eee; font-size: 0.9rem; }
+    #textInput::placeholder { color: #777; }
+    #textInput:focus { outline: 2px solid #533483; }
+    #textSendBtn { background: #533483; color: white; }
+    #textHint { font-size: 0.75rem; color: #777; }
+    #langLink { font-size: 0.8rem; color: #888; text-decoration: none; align-self: flex-start; }
+    #langLink:hover { color: #ccc; }
   </style>
 </head>
 <body>
@@ -32,15 +41,21 @@
   <canvas id="avatarCanvas" width="640" height="640"></canvas>
   <div id="vadBar"><div id="vadFill"></div></div>
   <div id="controls">
-    <button id="startBtn">▶ 대화 시작</button>
-    <button id="resetBtn">🔄 초기화</button>
+    <button id="startBtn"></button>
+    <button id="resetBtn"></button>
   </div>
-  <div id="status">서버 연결 중...</div>
+  <div id="status"></div>
 </div>
 
 <div id="right">
-  <h1>🎙️ 음성 챗봇</h1>
+  <h1 id="heading"></h1>
   <div id="chat"></div>
+  <form id="textForm" autocomplete="off">
+    <input id="textInput" type="text">
+    <button id="textSendBtn" type="submit"></button>
+  </form>
+  <div id="textHint"></div>
+  <a id="langLink" href="/">🌐</a>
 </div>
 
 <script>
@@ -51,10 +66,81 @@ const resetBtn = document.getElementById('resetBtn');
 const statusEl = document.getElementById('status');
 const chat     = document.getElementById('chat');
 const vadFill  = document.getElementById('vadFill');
+const textForm  = document.getElementById('textForm');
+const textInput = document.getElementById('textInput');
+const textSendBtn = document.getElementById('textSendBtn');
+const textHintEl = document.getElementById('textHint');
+const headingEl = document.getElementById('heading');
+const langLink = document.getElementById('langLink');
+
+// ── 다국어(i18n) ───────────────────────────────
+const LANG = new URLSearchParams(location.search).get('lang') || 'ko';
+const I18N = {
+  ko: {
+    title: '실시간 음성 챗봇', heading: '🎙️ 음성 챗봇',
+    startBtn: '▶ 대화 시작', stopBtn: '⏹ 중지', resetBtn: '🔄 초기화',
+    textPlaceholder: '타이핑으로 질문하기...', textSend: '전송',
+    textHint: '타이핑 질문은 텍스트로만 답합니다 (아바타 음성 없음)', langLink: '🌐 언어 변경',
+    statusConnecting: '서버 연결 중...', statusConnected: '연결됨. 대화 시작을 누르세요.',
+    statusDisconnected: '연결 끊김. 재연결...', statusListening: '듣는 중... (말씀하세요)',
+    statusSpeaking: '말씀 중...', statusSending: '전송 중...', statusTranscribing: '인식 중...',
+    statusGenerating: 'AI 응답 생성 중...', statusNoSpeech: '다시 말씀해주세요.',
+    statusPlaying: 'AI 응답 재생 중...', statusNextReady: '다음 응답 준비 중...',
+    statusDone: '답변 완료', statusStopped: '대화 중지됨', statusError: '오류: ',
+  },
+  en: {
+    title: 'Real-time Voice Chatbot', heading: '🎙️ Voice Chatbot',
+    startBtn: '▶ Start Talking', stopBtn: '⏹ Stop', resetBtn: '🔄 Reset',
+    textPlaceholder: 'Type your question...', textSend: 'Send',
+    textHint: 'Typed questions get a text-only reply (no avatar voice)', langLink: '🌐 Change language',
+    statusConnecting: 'Connecting to server...', statusConnected: 'Connected. Press Start Talking.',
+    statusDisconnected: 'Disconnected. Reconnecting...', statusListening: 'Listening... (please speak)',
+    statusSpeaking: 'Speaking...', statusSending: 'Sending...', statusTranscribing: 'Transcribing...',
+    statusGenerating: 'Generating AI response...', statusNoSpeech: 'Please try speaking again.',
+    statusPlaying: 'Playing AI response...', statusNextReady: 'Preparing next response...',
+    statusDone: 'Response complete', statusStopped: 'Conversation stopped', statusError: 'Error: ',
+  },
+  ja: {
+    title: 'リアルタイム音声チャットボット', heading: '🎙️ 音声チャットボット',
+    startBtn: '▶ 会話開始', stopBtn: '⏹ 停止', resetBtn: '🔄 リセット',
+    textPlaceholder: 'テキストで質問する...', textSend: '送信',
+    textHint: 'テキスト質問にはテキストのみで返答します（アバターの声なし）', langLink: '🌐 言語を変更',
+    statusConnecting: 'サーバーに接続中...', statusConnected: '接続完了。会話開始を押してください。',
+    statusDisconnected: '接続が切れました。再接続中...', statusListening: '聞いています...（お話しください）',
+    statusSpeaking: '話しています...', statusSending: '送信中...', statusTranscribing: '認識中...',
+    statusGenerating: 'AI応答を生成中...', statusNoSpeech: 'もう一度お話しください。',
+    statusPlaying: 'AI応答を再生中...', statusNextReady: '次の応答を準備中...',
+    statusDone: '応答完了', statusStopped: '会話を停止しました', statusError: 'エラー: ',
+  },
+  zh: {
+    title: '实时语音聊天机器人', heading: '🎙️ 语音聊天机器人',
+    startBtn: '▶ 开始对话', stopBtn: '⏹ 停止', resetBtn: '🔄 重置',
+    textPlaceholder: '输入您的问题...', textSend: '发送',
+    textHint: '文字提问将仅以文字回复（无头像语音）', langLink: '🌐 更改语言',
+    statusConnecting: '正在连接服务器...', statusConnected: '已连接。请点击开始对话。',
+    statusDisconnected: '连接已断开，正在重新连接...', statusListening: '正在聆听...（请说话）',
+    statusSpeaking: '正在说话...', statusSending: '发送中...', statusTranscribing: '识别中...',
+    statusGenerating: 'AI正在生成回复...', statusNoSpeech: '请再说一次。',
+    statusPlaying: '正在播放AI回复...', statusNextReady: '正在准备下一条回复...',
+    statusDone: '回复完成', statusStopped: '对话已停止', statusError: '错误：',
+  },
+};
+const t = I18N[LANG] || I18N.ko;
+
+document.documentElement.lang = LANG;
+document.getElementById('pageTitle').textContent = t.title;
+headingEl.textContent = t.heading;
+startBtn.textContent = t.startBtn;
+resetBtn.textContent = t.resetBtn;
+textInput.placeholder = t.textPlaceholder;
+textSendBtn.textContent = t.textSend;
+textHintEl.textContent = t.textHint;
+langLink.textContent = t.langLink;
+statusEl.textContent = t.statusConnecting;
 
 // ── VAD 설정 ───────────────────────────────────
 const SILENCE_THRESHOLD = 0.01;
-const SILENCE_DURATION  = 1200;
+const SILENCE_DURATION  = 700;
 const MIN_SPEECH_MS     = 400;
 
 let ws;
@@ -66,14 +152,53 @@ let botResponding = false;
 
 let responseFrames = [];
 let responseAudio = null;
+let playbackQueue = [], playing = false, responseDone = false;
+let playbackContext = null, activeSource = null, animationId = null;
+let activeFrames = [];
+let playbackEpoch = 0, receiveChain = Promise.resolve();
+let sentAt = 0, lastVoiceAt = 0, firstPlayback = false;
+let pendingBotText = ''; // 세그먼트 텍스트를 모아뒀다가 응답이 끝나면 한 번에 채팅창에 표시
+
+function completeResponse() {
+  if (responseDone && !playing && !playbackQueue.length) {
+    botResponding = false;
+    setStatus(isActive ? t.statusListening : t.statusDone);
+  }
+}
+
+function clearResponse() {
+  playbackEpoch++;
+  if (activeSource) { activeSource.onended = null; activeSource.stop(); activeSource = null; }
+  cancelAnimationFrame(animationId);
+  activeFrames.forEach(f => f.close());
+  activeFrames = [];
+  for (const item of playbackQueue) item.frames.forEach(f => f.close());
+  playbackQueue = [];
+  responseFrames.forEach(f => f.close());
+  responseFrames = [];
+  responseAudio = null;
+  playing = false;
+  botResponding = false;
+  responseDone = true;
+  pendingBotText = '';
+}
 
 // ── WebSocket ─────────────────────────────────
 function connect() {
-  ws = new WebSocket(`ws://${location.host}/ws`);
+  ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`);
   ws.binaryType = 'arraybuffer';
-  ws.onopen  = () => setStatus('연결됨. 대화 시작을 누르세요.');
-  ws.onclose = () => { setStatus('연결 끊김. 재연결...'); setTimeout(connect, 2000); };
-  ws.onmessage = onMessage;
+  ws.onopen  = () => {
+    setStatus(t.statusConnected);
+    ws.send(JSON.stringify({ type: 'set_language', lang: LANG }));
+  };
+  ws.onclose = () => { clearResponse(); setStatus(t.statusDisconnected); setTimeout(connect, 2000); };
+  const connection = ws;
+  receiveChain = Promise.resolve();
+  ws.onmessage = e => {
+    receiveChain = receiveChain.then(() => {
+      if (connection === ws && connection.readyState === WebSocket.OPEN) return onMessage(e);
+    }).catch(error => { clearResponse(); setStatus(t.statusError + error.message); });
+  };
 }
 
 let currentFps = 25;
@@ -86,8 +211,10 @@ async function onMessage(e) {
 
     if (type === 0x02) {
       const blob = new Blob([payload], { type: 'image/jpeg' });
+      const epoch = playbackEpoch;
       const bitmap = await createImageBitmap(blob);
-      responseFrames.push(bitmap);
+      if (epoch !== playbackEpoch) bitmap.close();
+      else responseFrames.push(bitmap);
     } else if (type === 0x01) {
       responseAudio = payload;
     }
@@ -97,37 +224,53 @@ async function onMessage(e) {
   const msg = JSON.parse(e.data);
 
   if (msg.type === 'response') {
-    addMsg(msg.text, 'bot');
-    chat.scrollTop = chat.scrollHeight;
+    pendingBotText += (pendingBotText ? ' ' : '') + msg.text;
     responseFrames = [];
     responseAudio = null;
-    currentFps = msg.fps;
+    // 타이핑 질문 응답에는 fps가 없다(영상 없음) - 있을 때만 갱신한다.
+    if (msg.fps != null) currentFps = msg.fps;
 
   } else if (msg.type === 'transcript') {
     addMsg(msg.text, 'user');
 
   } else if (msg.type === 'status') {
     const map = {
-      transcribing: '인식 중...',
-      generating: 'AI 응답 생성 중...',
-      processing: '영상 생성 중...',
-      no_speech: '다시 말씀해주세요.'
+      transcribing: t.statusTranscribing,
+      generating: t.statusGenerating,
+      no_speech: t.statusNoSpeech,
     };
     setStatus(map[msg.msg] || msg.msg);
     if (msg.msg === 'no_speech') {
       botResponding = false;
-      if (isActive) setTimeout(() => setStatus('듣는 중... (말씀하세요)'), 1500);
+      if (isActive) setTimeout(() => setStatus(t.statusListening), 1500);
     }
 
-  } else if (msg.type === 'done') {
+  } else if (msg.type === 'segment_done') {
+    console.info('응답 처리 시간', msg.segment, msg.timings);
+    const frames = responseFrames;
+    responseFrames = [];
+    const epoch = playbackEpoch;
+    let audio;
+    try { audio = await playbackContext.decodeAudioData(responseAudio); }
+    catch (error) { frames.forEach(f => f.close()); throw error; }
+    if (epoch !== playbackEpoch) { frames.forEach(f => f.close()); return; }
+    responseAudio = null;
+    playbackQueue.push({ frames, audio, fps: currentFps });
     playResponse();
 
+  } else if (msg.type === 'done') {
+    if (pendingBotText) { addMsg(pendingBotText, 'bot'); pendingBotText = ''; }
+    responseDone = true;
+    completeResponse();
+
   } else if (msg.type === 'reset_ok') {
+    clearResponse();
+    if (isActive) setStatus(t.statusListening);
     chat.innerHTML = '';
 
   } else if (msg.type === 'error') {
-    setStatus('오류: ' + msg.msg);
-    botResponding = false;
+    clearResponse();
+    setStatus(t.statusError + msg.msg);
   }
 }
 
@@ -143,51 +286,45 @@ function drawContain(bitmap) {
   ctx.drawImage(bitmap, dx, dy, dw, dh);
 }
 
-async function playResponse() {
-  const frames = responseFrames;
-  const mp3 = responseAudio;
-  const fps = currentFps;
-  if (!frames.length) {
-    botResponding = false;
-    if (isActive) setStatus('듣는 중... (말씀하세요)');
-    return;
-  }
-
+function playResponse() {
+  if (playing || !playbackQueue.length) { completeResponse(); return; }
+  const { frames, audio, fps } = playbackQueue.shift();
+  const epoch = playbackEpoch;
+  activeFrames = frames;
+  playing = true;
   botResponding = true;
-  setStatus('AI 응답 재생 중...');
-
-  const actx = new AudioContext();
-  let audioBuf = null;
-  if (mp3) {
-    try { audioBuf = await actx.decodeAudioData(mp3.slice(0)); } catch(e) {}
-  }
-
-  const frameDuration = 1000 / fps;
-  const startTime = performance.now();
-
+  setStatus(t.statusPlaying);
+  const src = playbackContext.createBufferSource();
+  activeSource = src;
+  src.buffer = audio;
+  src.connect(playbackContext.destination);
+  const startTime = playbackContext.currentTime;
   function drawFrame() {
-    const elapsed = performance.now() - startTime;
-    const idx = Math.min(Math.floor(elapsed / frameDuration), frames.length - 1);
+    if (epoch !== playbackEpoch) { frames.forEach(f => f.close()); return; }
+    const idx = Math.min(Math.floor((playbackContext.currentTime - startTime) * fps), frames.length - 1);
     if (frames[idx]) drawContain(frames[idx]);
-    if (idx < frames.length - 1) requestAnimationFrame(drawFrame);
+    animationId = requestAnimationFrame(drawFrame);
   }
-
-  const onDone = () => {
-    actx.close();
-    botResponding = false;
-    if (isActive) setStatus('듣는 중... (말씀하세요)');
+  src.onended = () => {
+    cancelAnimationFrame(animationId);
+    frames.forEach(f => f.close());
+    activeFrames = [];
+    src.disconnect();
+    activeSource = null;
+    playing = false;
+    if (epoch !== playbackEpoch) return;
+    if (!playbackQueue.length && !responseDone) setStatus(t.statusNextReady);
+    playResponse();
   };
-
-  if (audioBuf) {
-    const src = actx.createBufferSource();
-    src.buffer = audioBuf;
-    src.connect(actx.destination);
-    src.onended = onDone;
-    src.start();
-  } else {
-    setTimeout(onDone, frames.length * frameDuration);
+  src.start();
+  if (!firstPlayback) {
+    firstPlayback = true;
+    console.info('첫 재생 시간(ms)', {
+      from_upload: Math.round(performance.now() - sentAt),
+      from_last_voice: Math.round(performance.now() - lastVoiceAt),
+    });
   }
-  requestAnimationFrame(drawFrame);
+  animationId = requestAnimationFrame(drawFrame);
 }
 
 // ── VAD ───────────────────────────────────────
@@ -205,12 +342,13 @@ function startVAD() {
     vadFill.style.width = Math.min(rms * 800, 100) + '%';
 
     if (!botResponding && rms > SILENCE_THRESHOLD) {
+      lastVoiceAt = performance.now();
       if (!isSpeaking) {
         isSpeaking = true;
         speechStart = Date.now();
         audioChunks = [];
         mediaRecorder.start(100);
-        setStatus('말씀 중...');
+        setStatus(t.statusSpeaking);
       }
       clearTimeout(silenceTimer);
       silenceTimer = setTimeout(onSilence, SILENCE_DURATION);
@@ -224,11 +362,12 @@ function onSilence() {
   if (!isSpeaking) return;
   const duration = Date.now() - speechStart;
   isSpeaking = false;
+  botResponding = true;
   mediaRecorder.stop();
   if (duration < MIN_SPEECH_MS) {
-    setStatus('듣는 중... (말씀하세요)');
+    setStatus(t.statusListening);
   } else {
-    setStatus('전송 중...');
+    setStatus(t.statusSending);
   }
 }
 
@@ -241,7 +380,13 @@ function getSupportedMimeType() {
 }
 
 async function startListening() {
-  stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  if (!playbackContext) playbackContext = new AudioContext();
+  await playbackContext.resume();
+  // 에코 캔슬링: 바지인 감지 중 스피커로 나가는 봇 목소리가 마이크로 다시
+  // 들어와 스스로를 끊는 오탐을 줄인다.
+  stream = await navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true },
+  });
   audioCtx = new AudioContext();
   const mimeType = getSupportedMimeType();
   mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
@@ -251,13 +396,18 @@ async function startListening() {
   mediaRecorder.onstop = async () => {
     if (!isActive) return;
     const blob = new Blob(audioChunks, { type: actualMime });
+    responseDone = false;
+    firstPlayback = false;
+    pendingBotText = '';
+    sentAt = performance.now();
+    console.info('발화 종료 대기 및 녹음 마무리(ms)', Math.round(sentAt - lastVoiceAt));
     // MIME 타입을 먼저 전송 후 오디오 전송
     ws.send(JSON.stringify({ type: 'audio_mime', mime: actualMime }));
     ws.send(await blob.arrayBuffer());
     botResponding = true;
   };
   startVAD();
-  setStatus('듣는 중... (말씀하세요)');
+  setStatus(t.statusListening);
 }
 
 function stopListening() {
@@ -265,21 +415,21 @@ function stopListening() {
   isSpeaking = false;
   clearTimeout(silenceTimer);
   if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
-  if (stream) stream.getTracks().forEach(t => t.stop());
+  if (stream) stream.getTracks().forEach(track => track.stop());
   if (audioCtx) audioCtx.close();
   vadFill.style.width = '0%';
-  setStatus('대화 중지됨');
+  setStatus(t.statusStopped);
 }
 
 // ── 버튼 ──────────────────────────────────────
 startBtn.addEventListener('click', async () => {
   if (!isActive) {
     isActive = true;
-    startBtn.textContent = '⏹ 중지';
+    startBtn.textContent = t.stopBtn;
     startBtn.classList.add('active');
     await startListening();
   } else {
-    startBtn.textContent = '▶ 대화 시작';
+    startBtn.textContent = t.startBtn;
     startBtn.classList.remove('active');
     stopListening();
   }
@@ -290,8 +440,15 @@ resetBtn.addEventListener('click', () => {
   chat.innerHTML = '';
 });
 
+textForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const text = textInput.value.trim();
+  if (!text || !ws || ws.readyState !== WebSocket.OPEN) return;
+  ws.send(JSON.stringify({ type: 'text_query', text }));
+  textInput.value = '';
+});
+
 // ── 채팅 UI ───────────────────────────────────
-let currentBotDiv = null;
 function addMsg(text, cls) {
   const div = document.createElement('div');
   div.className = `msg ${cls}`;
@@ -300,7 +457,6 @@ function addMsg(text, cls) {
   chat.scrollTop = chat.scrollHeight;
   return div;
 }
-function finishBot() { currentBotDiv = null; }
 function setStatus(msg) { statusEl.textContent = msg; }
 
 // 초기 캔버스 - 아바타 이미지

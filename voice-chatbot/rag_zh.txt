@@ -1,0 +1,1208 @@
+[
+  {
+    "id": "3000",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（checkin）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 今天几点之前可以办理入住？\n**F:** 晚上11点以后到达可以办理入住吗？"
+      },
+      {
+        "from": "assistant",
+        "value": "是的，如果提前告知晚到情况，我们会在晚上11点以后协助您办理入住。您可以大致留下预计到达时间，这样我们会为您保留房间而不计入无到达，您到达后可以通过前台或自助终端直接办理入住。"
+      }
+    ]
+  },
+  {
+    "id": "3001",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（checkin）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 我忘记带预约号码，可以办理入住吗？\n**F:** 需要告诉您什么信息呢？"
+      },
+      {
+        "from": "assistant",
+        "value": "如果您能提供预订者姓名、入住日期和联系方式中的两个以上信息，就可以进行预约查询。如果您是通过在线渠道预订的，告诉我们预订网站的名称也可以帮助我们更快进行核实。"
+      }
+    ]
+  },
+  {
+    "id": "3002",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（checkin）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 办理入住时需要保证金吗？\n**F:** 可以用现金支付保证金吗？"
+      },
+      {
+        "from": "assistant",
+        "value": "是的，保证金可以用现金或信用卡支付。如果用现金押金，退房时根据房间状态检查后会立即退还；如果用信用卡预授权，退房后将进行取消授权处理。"
+      }
+    ]
+  },
+  {
+    "id": "3003",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（checkin）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 办理入住时需要同时注册停车吗？\n**F:** 我忘记车牌号了，可以稍后告诉您吗？"
+      },
+      {
+        "from": "assistant",
+        "value": "可以，您可以先办理入住，待记起车牌号后再告诉前台。不过，停车折扣或免费停车的申请需要在登记车牌号之后才能进行，因此尽量早一些告诉我们会比较好。"
+      }
+    ]
+  },
+  {
+    "id": "3004",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（checkin）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 我和朋友想分别付款，可以在办理入住时分开付款吗？\n**F:** 可以用两张卡分开付款吗？"
+      },
+      {
+        "from": "assistant",
+        "value": "是的，即使是同一房间的费用，也可以用两张以上的卡分开付款。入住时请告知每个人的分担金额，我们会根据比例协助分开结账。"
+      }
+    ]
+  },
+  {
+    "id": "3005",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（checkin）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 我想在入住前加早餐，什么时候申请比较好？\n**F:** 现场添加会不会更贵呢？"
+      },
+      {
+        "from": "assistant",
+        "value": "某些促销价格在预订时可能更便宜，但大多数常规价格在办理入住时添加早餐也可以按照相同的价格登记。具体费用将在入住时的通知单上再次告知您。"
+      }
+    ]
+  },
+  {
+    "id": "3006",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（checkin）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 我用同一个名字预订了两个房间，应该怎么办理入住？\n**F:** 每个房间可以领取多少把钥匙呢？"
+      },
+      {
+        "from": "assistant",
+        "value": "通常每个房间提供1至2张房卡，如果需要额外发放，我们会在现场确认并予以帮助。同时，在办理入住时登记每位客人使用的房间，会更加方便。"
+      }
+    ]
+  },
+  {
+    "id": "3007",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（checkin）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 我带着我的狗来，办理入住时需要特别告知吗？\n**F:** 需要额外费用或文件吗？"
+      },
+      {
+        "from": "assistant",
+        "value": "根据酒店的宠物政策，可能会产生额外费用或限制宠物的携带。一般会检查宠物的体重、数量和疫苗接种情况，部分酒店可能需要填写承诺书，请在入住时按照指引进行。"
+      }
+    ]
+  },
+  {
+    "id": "3008",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（checkin）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 今天我只想办理日间使用，不想住酒店，请问入住手续有不同吗？\n**F:** 入住时间和退房时间是如何安排的？"
+      },
+      {
+        "from": "assistant",
+        "value": "在日间使用的情况下，客人可以从商品上注明的使用开始时间办理入住，退房时间通常限制在晚上之前。根据您预订的产品，时间可能有所不同，因此请根据预订确认书上所列的可用时间进行入住和退房。"
+      }
+    ]
+  },
+  {
+    "id": "3009",
+    "task": "checkin",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（checkin）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 我可能会比预定时间晚很多，签到会自动取消吗？\n**F:** 那么我该如何保持预订呢？"
+      },
+      {
+        "from": "assistant",
+        "value": "如果您到达时间延迟，请提前告知预订姓名、入住日期和大致到达时间，我们将为您保留房间。如果您没有提前联系，且在午夜之后仍未到达，某些房价可能会自动取消，因此建议您在延迟时务必与我们联系。"
+      }
+    ]
+  },
+  {
+    "id": "4000",
+    "task": "newblanc_intro",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_intro）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 新布兰酒店是什么样的酒店？"
+      },
+      {
+        "from": "assistant",
+        "value": "新白朗中央明洞是一个国内新兴品牌酒店，寓意着New（差异化的新设计和服务）和Blanc（纯净而干净的新起点）。"
+      }
+    ]
+  },
+  {
+    "id": "4001",
+    "task": "newblanc_intro",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_intro）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 纽布朗酒店的主要特点是什么？"
+      },
+      {
+        "from": "assistant",
+        "value": "新布朗中央明洞突破了传统连锁酒店的框架，致力于从客户的角度提供最佳价值的合理酒店。新布朗中央明洞位于明洞和东大门之间，具备便利的条件，可以通过公共交通轻松享受东大门、明洞、清溪川和南山等购物、观光和商务活动。酒店拥有182间客房，能够满足多样化的客户需求。此外，酒店位于四条地铁线可达的四重车站区域，并且可以直接乘坐机场巴士。"
+      }
+    ]
+  },
+  {
+    "id": "4002",
+    "task": "newblanc_intro",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_intro）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** “New Blanc”这个名字有什么含义吗？"
+      },
+      {
+        "from": "assistant",
+        "value": "'뉴 블랑'是'New'和'Blanc'的合成词，象征着新的设计和纯净、清洁的开始。"
+      }
+    ]
+  },
+  {
+    "id": "4003",
+    "task": "newblanc_intro",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_intro）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 新布朗酒店的设计概念是什么？"
+      },
+      {
+        "from": "assistant",
+        "value": "新布兰中央明洞酒店通过独特的设计和服务为客人提供舒适和高档的氛围。"
+      }
+    ]
+  },
+  {
+    "id": "4004",
+    "task": "newblanc_hotel_info",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_hotel_info）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Hotel New Blanc 的客房数量和规模是多少？"
+      },
+      {
+        "from": "assistant",
+        "value": "新白朗中央明洞酒店共有182间客房，楼层从地下2层到地上18层。"
+      }
+    ]
+  },
+  {
+    "id": "4005",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_location）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 主要的配套设施有哪些？"
+      },
+      {
+        "from": "assistant",
+        "value": "我们提供餐厅、宴会厅、休息室、咖啡厅、洗衣房、共享厨房、 rooftop 和健身房等多种设施。"
+      }
+    ]
+  },
+  {
+    "id": "4006",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_location）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 酒店新白朗的停车设施怎么样？"
+      },
+      {
+        "from": "assistant",
+        "value": "我们提供总计22个停车位，其中21个是机械式停车位，剩下1个是自助停车位。"
+      }
+    ]
+  },
+  {
+    "id": "4007",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_location）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 电梯设施怎么样？"
+      },
+      {
+        "from": "assistant",
+        "value": "我们拥有共计四部电梯，其中两部服务于B1至18层，一部服务于B2至18层，一部服务于B2至1层。"
+      }
+    ]
+  },
+  {
+    "id": "4008",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_location）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 酒店有多少层？"
+      },
+      {
+        "from": "assistant",
+        "value": "新布兰中央明洞酒店共21层，地下2层至地上19层。"
+      }
+    ]
+  },
+  {
+    "id": "4009",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_location）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 请告诉我New Blanc酒店周边主要的旅游景点。"
+      },
+      {
+        "from": "assistant",
+        "value": "新布兰中央明洞酒店位于明洞和东大门之间，周围有多种旅游景点。"
+      }
+    ]
+  },
+  {
+    "id": "4010",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_location）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 酒店新布朗的位置在哪里？"
+      },
+      {
+        "from": "assistant",
+        "value": "新布兰克中央明洞位于首尔特别市中区艺馆洞70-2（昌庆宫路20号），"
+      }
+    ]
+  },
+  {
+    "id": "4011",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_location）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 请问去酒店的地铁线路是怎样的？"
+      },
+      {
+        "from": "assistant",
+        "value": "新白朗中央明洞酒店位于首尔特别市中区艺관洞70-2（昌景宫路20号），距地铁2号线和5号线乙支路4街站9号出口步行约5分钟。使用该站，您可以方便地前往酒店。"
+      }
+    ]
+  },
+  {
+    "id": "4012",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_location）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 从机场到纽布朗酒店怎么走？"
+      },
+      {
+        "from": "assistant",
+        "value": "新布朗克中央明洞位于首尔特别市中区艺馆洞70-2（昌庆宫路20号）。\n\n从仁川机场乘坐6015路公交车，在中区厅前的德寿中学下车，步行约2分钟即可到达，约需89分钟。\n\n从金浦机场乘坐地铁5号线，在乙支路4街站9号出口下车，步行约5分钟即可到达，约需50分钟。"
+      }
+    ]
+  },
+  {
+    "id": "4013",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_location）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 从仁川机场到酒店新布朗怎么去？"
+      },
+      {
+        "from": "assistant",
+        "value": "新Blanc中央明洞酒店位于首尔特别市中区艺馆洞70-2（昌庆宫路20），乘坐6015路公交车在钟路区政府前的德寿中学下车后步行约2分钟，大约需要90分钟。"
+      }
+    ]
+  },
+  {
+    "id": "4014",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_location）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 从金浦机场到酒店新布朗的路线是什么?"
+      },
+      {
+        "from": "assistant",
+        "value": "新白朗中央明洞酒店位于首尔特别市中区宜馆洞70-2（昌庆宫路20号），搭乘地铁5号线在乙支路4家站9号出口下车后，步行约需5分钟，总共约需50分钟。"
+      }
+    ]
+  },
+  {
+    "id": "4015",
+    "task": "newblanc_location",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_location）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 去新白酒店怎么走？"
+      },
+      {
+        "from": "assistant",
+        "value": "地铁: 2号线和5号线的乙支路4街站9号出口步行5分钟。"
+      }
+    ]
+  },
+  {
+    "id": "4016",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_room）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 请介绍一下豪华休闲房。"
+      },
+      {
+        "from": "assistant",
+        "value": "豪华休闲房分为标准大床房和标准双床房。"
+      }
+    ]
+  },
+  {
+    "id": "4017",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_room）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 请介绍一下标准大床房。"
+      },
+      {
+        "from": "assistant",
+        "value": "标准大床房（Standard King）配有1,800x2,000的特大床，让您在宽敞的床铺上享受最佳的睡眠体验。标准大床房（Standard King）的详细信息如下：75英寸电视，高速Wifi网络，窗户，特大号床，1,800x2,000超级舒适床垫（5星级规格），500TC 80x80织物亚麻，被子，独立空调/暖气，冬季地暖，保险箱，迷你冰箱（免费矿泉水），设施（洗发水/护发素/面部和身体护理）。"
+      }
+    ]
+  },
+  {
+    "id": "4018",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_room）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 请介绍一下标准双人房。"
+      },
+      {
+        "from": "assistant",
+        "value": "标准双床房（Standard Twin）由两张1,000x2,000的床组成，通过温馨的空间布局提高您的入住满意度。标准双床房（Standard Twin）的详细信息如下：75英寸电视、快速WiFi互联网、窗户、两张单人床、尺寸1,000x2,000的超级舒适床垫（五星级规格）、500TC 80x80原料亚麻布、鹅绒被、独立冷暖空调、冬季地暖、安全箱、迷你冰箱（免费矿泉水）、设施（洗发水/护发素/面部&身体护理）"
+      }
+    ]
+  },
+  {
+    "id": "4019",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_room）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 请介绍一下豪华套房。"
+      },
+      {
+        "from": "assistant",
+        "value": "豪华套房可分为无障碍套房、家庭套房、阳台大床套房、阳台家庭套房和四人套房。您需要什么房型的信息呢？"
+      }
+    ]
+  },
+  {
+    "id": "4020",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_room）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 请介绍一下汉迪凯普套房。"
+      },
+      {
+        "from": "assistant",
+        "value": "无障碍套房（Handicap Suite）是一个配有1,800x2,000的超大特大床的房间，空间设计为了确保无障碍使用。无障碍套房的详细信息如下：75英寸电视、高速Wifi互联网、窗户、特大号床、1,800x2,000超舒适床垫（五星标准）、500TC 80x80纱织床单、鹅绒被、独立冷暖空调、冬季地暖、保险箱、小型冰箱（免费矿泉水）、洗漱用品（洗发水/护发素/面部及身体护理）。"
+      }
+    ]
+  },
+  {
+    "id": "4021",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_room）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 请介绍一下家庭套房。"
+      },
+      {
+        "from": "assistant",
+        "value": "家庭套房（Family Suite）配有1张特大床和1张单人床，适合3人家庭入住。家庭套房的详细信息如下：75英寸电视，高速Wifi网络，窗户，1张特大床+1张单人床，500TC 80x80纱布床单，鸭绒被，独立冷热空调，冬季地暖，保险箱，迷你冰箱（免费提供矿泉水），洗漱用品（洗发水/护发素/面部和身体护理）"
+      }
+    ]
+  },
+  {
+    "id": "4022",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_room）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 请介绍一下阳台大床套房。"
+      },
+      {
+        "from": "assistant",
+        "value": "阳台大床套房（Balcony King Suite）设有与客房大小相同的露台，配备1,800x2,000的特大床，提供宽敞的睡眠空间，让您体验最佳的睡眠质量。阳台大床套房的详细信息如下：75寸电视、高速Wifi互联网、窗户、特大号床、1,800x2,000的超舒适床垫（五星级规格）、500TC 80x80的纯棉亚麻、羽绒被、独立空调/暖气、冬季地热供暖、保险箱、迷你冰箱（免费矿泉水）、洗漱用品（洗发水/护发素/面部与身体护理）以及阳台和户外浴缸。"
+      }
+    ]
+  },
+  {
+    "id": "4023",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_room）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 请描述一下阳台家庭套房。"
+      },
+      {
+        "from": "assistant",
+        "value": "阳台家庭套房（Balcony Family Suite）为一间配有1张特大床和1张单人床的客房，适合3人家庭入住。阳台家庭套房（Balcony Family Suite）的详细信息如下：75英寸电视，替换，替换，高速无线互联网，窗户，1张特大床 + 1张单人床，500TC 80x80布料的床单，鹅绒被，独立空调/暖气，冬季地暖，保险箱，迷你冰箱（免费矿泉水），设施（洗发水/护发素/面部和身体护理），阳台和户外浴缸。"
+      }
+    ]
+  },
+  {
+    "id": "4024",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_room）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 请介绍一下四卧套房。"
+      },
+      {
+        "from": "assistant",
+        "value": "四人套房（Quad Suite）是配有一张特大床和一张单人床的客房，适合三口之家入住。四人套房的详细信息如下：75英寸电视，高速Wifi互联网，窗户，1张特大床 + 1张单人床，500TC 80x80纱织床单，鹅绒被，独立冷/暖空调，冬季地暖，保险箱，迷你冰箱（含免费矿泉水），洗漱用品（洗发水/护发素/面部和身体护理）。"
+      }
+    ]
+  },
+  {
+    "id": "4025",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_room）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 请描述一下豪华经济房。"
+      },
+      {
+        "from": "assistant",
+        "value": "豪华经济房（Luxury Economy）分为双人工作室（Studio Double）和单人工作室（Studio Single）。"
+      }
+    ]
+  },
+  {
+    "id": "4026",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_room）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 您需要哪种房型的信息？"
+      },
+      {
+        "from": "assistant",
+        "value": "双人工作室（Studio Double）是由一张双人床（16,600x1950）组成，以合理的价格供您使用。双人工作室（Studio Double）的详细信息如下：75英寸电视，高速WiFi互联网，窗户，特大号，1800x2000超舒适床垫（五颗星标准），500TC 80x80布料床品，鹅绒被，独立空调/暖气，冬季地暖，保险箱，迷你冰箱（免费矿泉水），洗浴用品（洗发水/护发素/面部和身体）。"
+      }
+    ]
+  },
+  {
+    "id": "4027",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_room）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 请描述一下单人工作室。"
+      },
+      {
+        "from": "assistant",
+        "value": "单人工作室（Studio Single）由一张特大床（1800x2000）组成，带来宽敞的睡眠空间，您可以享受到最佳的睡眠体验。单人工作室（Studio Single）的详细信息如下：75英寸电视，高速WiFi互联网，窗户，特大号，1800x2000超舒适床垫（五颗星标准），500TC 80x80布料床品，鹅绒被，独立空调/暖气，冬季地暖，保险箱，迷你冰箱（免费矿泉水），洗浴用品（洗发水/护发素/面部和身体）。"
+      }
+    ]
+  },
+  {
+    "id": "4028",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_room）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 房间内可以吸烟吗？"
+      },
+      {
+        "from": "assistant",
+        "value": "所有房间均为禁烟房。为了给客户提供一个舒适和健康的住宿环境，我们实施了禁烟政策。"
+      }
+    ]
+  },
+  {
+    "id": "4029",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_room）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 有无残疾人客房？"
+      },
+      {
+        "from": "assistant",
+        "value": "是的，有。残疾人套房（Handicap Suite）提供比普通房间更大的21㎡空间，配有特大床，房间的布局旨在消除不便。为残疾客户提供的设施包括：75英寸电视，高速WiFi互联网，窗户，特大号，1800x2000超舒适床垫（五颗星标准），500TC 80x80布料床品，鹅绒被，独立空调/暖气，冬季地暖，保险箱，迷你冰箱（免费矿泉水），洗浴用品（洗发水/护发素/面部和身体）。"
+      }
+    ]
+  },
+  {
+    "id": "4030",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_room）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 床和床品使用什么产品？"
+      },
+      {
+        "from": "assistant",
+        "value": "与西蒙（Simmons）合作推出的“新布兰克签名阁楼”（New Blanc Signature Loft），让您躺下的瞬间感受到不同寻常的舒适感。使用80x80，500TC的棉织物床品和匈牙利鹅绒被，提供最佳的睡眠体验。"
+      }
+    ]
+  },
+  {
+    "id": "4031",
+    "task": "newblanc_hotel_info",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_hotel_info）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 浴室内是否备有洗发水和沐浴露等基本洗漱用品？"
+      },
+      {
+        "from": "assistant",
+        "value": "提供ACUA DE PARMA的高级洗发水/护发素/身体和面部洗护用品。"
+      }
+    ]
+  },
+  {
+    "id": "4032",
+    "task": "newblanc_hotel_info",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_hotel_info）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 房间内有电视吗？"
+      },
+      {
+        "from": "assistant",
+        "value": "配有75英寸平板智能电视，您可以将房间当作影院使用。"
+      }
+    ]
+  },
+  {
+    "id": "4033",
+    "task": "newblanc_hotel_info",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_hotel_info）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 房间内的淋浴设施有哪些特点？"
+      },
+      {
+        "from": "assistant",
+        "value": "配备高质量的淋浴设施，可以彻底洗去疲劳。"
+      }
+    ]
+  },
+  {
+    "id": "4034",
+    "task": "newblanc_room",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_room）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 带有户外浴缸的房间有哪些？"
+      },
+      {
+        "from": "assistant",
+        "value": "提供户外浴缸的房间是阳台特大号套房（Balcony King Suite）和阳台家庭套房（Balcony Family Suite）。"
+      }
+    ]
+  },
+  {
+    "id": "4035",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** F&B Outlet是什么样的场所？"
+      },
+      {
+        "from": "assistant",
+        "value": "餐饮场所为客人提供了可以舒适休息并享用美食与饮品的多样空间。设计精致而舒适，是您放松或商务会议的理想场所。"
+      }
+    ]
+  },
+  {
+    "id": "4036",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Nosh早餐餐厅的营业时间是什么时候？"
+      },
+      {
+        "from": "assistant",
+        "value": "诺希餐厅（Nosh Restaurant）每天营业时间为早上6:30至10:00，最多可容纳60位客人。"
+      }
+    ]
+  },
+  {
+    "id": "4037",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Nosh早餐餐厅提供什么食物？"
+      },
+      {
+        "from": "assistant",
+        "value": "诺史餐厅提供使用新鲜食材制作的自助早餐。早上新鲜出炉的面包、应季水果、咖啡、茶以及排毒饮料等，帮助您开启健康而充满活力的一天。"
+      }
+    ]
+  },
+  {
+    "id": "4038",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Nosh早餐餐厅在哪里？"
+      },
+      {
+        "from": "assistant",
+        "value": "Nosh餐厅位于酒店地下一层。每天从上午6:30开放至10:00，最多可容纳60位客人。"
+      }
+    ]
+  },
+  {
+    "id": "4039",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 在Café Pick & Go可以享用哪些服务？"
+      },
+      {
+        "from": "assistant",
+        "value": "Pick & Go咖啡厅是以Grab & Go风格为主题的大厅休息室，您可以快速享用轻便的小吃、咖啡和饮料。这个便利的空间让您在移动中也能方便地享用饮料和小吃。"
+      }
+    ]
+  },
+  {
+    "id": "4040",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 咖啡馆Pick & Go在哪里？"
+      },
+      {
+        "from": "assistant",
+        "value": "Pick & Go咖啡厅位于酒店二楼，是一个舒适的休息和VIP客户登记区域。"
+      }
+    ]
+  },
+  {
+    "id": "4041",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** Café Pick & Go的营业时间是什么？"
+      },
+      {
+        "from": "assistant",
+        "value": "咖啡厅Pick & Go每天上午6点至下午10点营业。"
+      }
+    ]
+  },
+  {
+    "id": "4042",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 酒店的18层宴会厅可以容纳多少人？"
+      },
+      {
+        "from": "assistant",
+        "value": "18楼宴会厅可容纳最多50人，座位可安排为课堂式，适合企业会议、宴会、研讨会等各种活动。"
+      }
+    ]
+  },
+  {
+    "id": "4043",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 酒店的18层宴会厅可以不预约使用吗？"
+      },
+      {
+        "from": "assistant",
+        "value": "18层宴会厅可通过提前预约使用。如需预约，请联系酒店前台或预约部门，我们将根据活动日期和需求为您提供预约流程的指导。"
+      }
+    ]
+  },
+  {
+    "id": "4044",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 酒店有哪些便利设施？"
+      },
+      {
+        "from": "assistant",
+        "value": "酒店的主要附属设施位于地下1层和19层，并提供以下便利设施。"
+      }
+    ]
+  },
+  {
+    "id": "4045",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 共享厨房的营业时间是怎样的？"
+      },
+      {
+        "from": "assistant",
+        "value": "共享厨房每天从上午11点到晚上10点开放，提前预约时可付费租用空间。"
+      }
+    ]
+  },
+  {
+    "id": "4046",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 共享厨房在哪里？"
+      },
+      {
+        "from": "assistant",
+        "value": "共享厨房位于酒店地下1层，每天从上午11点到晚上10点开放。在这里，顾客可以使用简单的烹饪设施享受K-Food，并与来自不同国籍的顾客分享美食文化。也可以为团体客户举办Pot Party。"
+      }
+    ]
+  },
+  {
+    "id": "4047",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 自助洗衣房在哪里？"
+      },
+      {
+        "from": "assistant",
+        "value": "自助洗衣房位于酒店地下1层，全天24小时开放。为长期住宿的客人或旅行中需要简单洗衣的客户提供便利的付费服务。"
+      }
+    ]
+  },
+  {
+    "id": "4048",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 自助洗衣房的营业时间是怎样的？"
+      },
+      {
+        "from": "assistant",
+        "value": "自助洗衣房位于酒店地下1层，全天24小时开放。"
+      }
+    ]
+  },
+  {
+    "id": "4049",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 健身中心在哪里？"
+      },
+      {
+        "from": "assistant",
+        "value": "健身中心位于酒店地下1层，作为简单运动的专用空间，全天24小时开放。空间虽然较小，但可私人使用，并始终保持清洁，您可以舒适地享受锻炼。"
+      }
+    ]
+  },
+  {
+    "id": "4050",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 健身中心的营业时间是怎样的？"
+      },
+      {
+        "from": "assistant",
+        "value": "健身中心位于酒店地下1层，作为简单运动的专用空间，全天24小时开放。"
+      }
+    ]
+  },
+  {
+    "id": "4051",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 屋顶花园是什么地方？"
+      },
+      {
+        "from": "assistant",
+        "value": "屋顶花园位于酒店19层，是一个开放的空间，可以欣赏到开阔的景色。平时，住客可以自由使用，预约时可作为私密的户外空间使用。"
+      }
+    ]
+  },
+  {
+    "id": "4052",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 如何预约屋顶花园？"
+      },
+      {
+        "from": "assistant",
+        "value": "预约屋顶花园需要提前预订。预约时，该空间将提供为特别活动或聚会的舒适户外区域。"
+      }
+    ]
+  },
+  {
+    "id": "4053",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 屋顶花园的营业时间是怎样的？"
+      },
+      {
+        "from": "assistant",
+        "value": "屋顶花园的营业时间可能会根据酒店政策进行调整。如果您希望使用，请向酒店咨询以确认具体的营业时间。"
+      }
+    ]
+  },
+  {
+    "id": "4054",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 屋顶花园可以使用吗？"
+      },
+      {
+        "from": "assistant",
+        "value": "是的，屋顶花园是住客可以自由使用的空间，开放时间内随时可以访问。不过，营业时间可能会根据酒店政策进行调整，使用前请咨询酒店。"
+      }
+    ]
+  },
+  {
+    "id": "4055",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 屋顶花园在哪里？"
+      },
+      {
+        "from": "assistant",
+        "value": "屋顶花园位于酒店19层，是一个可以通过无障碍的全景视角欣赏首尔的空间。"
+      }
+    ]
+  },
+  {
+    "id": "4056",
+    "task": "newblanc_facility",
+    "conversations": [
+      {
+        "from": "system",
+        "value": "请参考以下问答内容，为New Blanc酒店（newblanc_facility）完成一段客服回复。"
+      },
+      {
+        "from": "user",
+        "value": "**Q:** 有没有休息室？"
+      },
+      {
+        "from": "assistant",
+        "value": "行政休息室是为客人提供的空间，背景是能看到南山、都市和仁王山的开阔景观。在这里，您可以一边享用免费的咖啡、茶和小吃，一边进行工作、会议或聊天。"
+      }
+    ]
+  }
+]

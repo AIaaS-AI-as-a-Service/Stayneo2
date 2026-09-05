@@ -8,13 +8,30 @@ from openai import OpenAI
 
 logger = logging.getLogger(__name__)
 
+LANGUAGE_NAMES = {
+    "ko": "Korean",
+    "en": "English",
+    "ja": "Japanese",
+    "zh": "Simplified Chinese",
+}
+
 
 class LLMEngine:
-    def __init__(self, api_key: str, model: str = "gpt-4o-mini"):
+    def __init__(self, api_key: str, model: str = "gpt-4o-mini", language: str = "ko"):
         self.client = OpenAI(api_key=api_key)
         self.model = model
         self.history: list[dict] = []
-        self.system_prompt = "당신은 친절한 AI 어시스턴트입니다. 간결하고 자연스러운 한국어로 대답하세요. 대답은 1-2문장 이내로 간결하게 대답하세요."
+        self.language = language
+        lang_name = LANGUAGE_NAMES.get(language, "Korean")
+        # 프롬프트 자체는 영어로 둔다 - GPT는 영어 지시를 안정적으로 따르고,
+        # 실제 답변 언어만 lang_name으로 지정하면 되므로 언어별로 번역해둘 필요가 없다.
+        self.system_prompt = (
+            "You are a dedicated AI concierge agent for 'New Blanc Central Myeongdong' Hotel. "
+            "Answer questions about the hotel's introduction, rooms, location/transportation, "
+            "facilities, and check-in accurately and politely. If a question is unrelated to the "
+            "hotel, politely say you cannot help with that. "
+            f"Respond ONLY in {lang_name}, concisely in 1-2 short sentences."
+        )
 
     def stream(self, user_text: str, context: str = None) -> Iterator[str]:
         """
@@ -25,9 +42,11 @@ class LLMEngine:
 
         system = self.system_prompt
         if context:
+            lang_name = LANGUAGE_NAMES.get(self.language, "Korean")
             system += (
-                "\n\n아래는 유사한 질문에 대한 참고 답변입니다. "
-                "관련 질문이면 이를 바탕으로 답변하세요:\n" + context
+                "\n\nBelow is reference Q&A context that may be relevant. If relevant, use it as "
+                "the basis for your answer, but do not copy it verbatim - summarize only the key "
+                f"facts in 1-2 short sentences, in {lang_name}:\n" + context
             )
 
         messages = [{"role": "system", "content": system}] + self.history

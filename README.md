@@ -1,47 +1,62 @@
-# Stayneo2 - AI Voice Chatbot with Lip-sync Avatar
+# Stayneo2 - New Blanc Hotel AI 음성 컨시어지
 
-실시간 음성 대화와 립싱크 아바타를 결합한 AI 챗봇 시스템입니다.  
-음성 입력을 인식하고, AI가 응답을 생성한 뒤, 아바타의 입 모양을 실시간으로 동기화하여 자연스러운 대화 경험을 제공합니다.
+New Blanc Central Myeongdong 호텔 전용 AI 음성/텍스트 챗봇입니다. 음성 또는 타이핑으로
+질문하면 호텔 FAQ와 실제 고객 예약 데이터를 바탕으로 답하고, 립싱크 아바타 영상과
+음성으로 응답합니다. 한국어/영어/일본어/중국어 4개 언어를 지원합니다.
 
 ---
 
 ## 프로젝트 구조
 
 ```
-├── MuseTalk/              # 립싱크 추론 프레임워크
-│   ├── app.py             # Gradio 웹 데모
-│   ├── train.py           # 학습 스크립트
-│   ├── inference.sh       # 추론 실행
-│   ├── configs/           # 추론 및 학습 설정
-│   ├── musetalk/          # 핵심 패키지 (UNet, VAE, 유틸리티)
-│   └── models/            # 사전학습 가중치 (다운로드 필요)
+├── MuseTalk/                    # 립싱크 추론 프레임워크
+│   ├── musetalk/                # 핵심 패키지 (UNet, VAE, 유틸리티)
+│   └── models/                  # 사전학습 가중치 (다운로드 필요)
 │
-└── voice-chatbot/         # 음성 챗봇 웹 애플리케이션
-    ├── main.py            # FastAPI WebSocket 서버
-    ├── stt.py             # Whisper 음성 인식 (STT)
-    ├── llm.py             # GPT 스트리밍 응답
-    ├── tts.py             # OpenAI TTS 음성 합성
-    ├── rag.py             # RAG 기반 컨텍스트 검색
-    ├── musetalk_engine.py # MuseTalk 립싱크 엔진
-    └── static/            # 웹 프론트엔드
+└── voice-chatbot/                     # 음성 챗봇 웹 애플리케이션
+    ├── main.py                        # FastAPI WebSocket 서버
+    ├── stt.py                         # faster-whisper 음성 인식 (STT)
+    ├── llm.py                         # GPT 스트리밍 응답 (언어별 시스템 프롬프트)
+    ├── tts.py                         # OpenAI TTS 음성 합성
+    ├── rag.py                         # 임베딩 기반 RAG 검색
+    ├── musetalk_engine.py             # 아바타 준비 + 스톡 토킹 클립 생성/재생
+    ├── reservations.py                # 예약 조회 (이름 인식 → 실제 데이터 응답)
+    ├── generate_reservations.py       # 가상 고객 예약 데이터 생성 스크립트
+    ├── translate_rag.py               # RAG(FAQ) 데이터를 영/일/중으로 번역하는 스크립트
+    ├── evaluate.py                    # 번역/RAG 성능 자동 평가
+    ├── evaluate_reservations.py       # 예약 조회 성능 자동 평가
+    ├── rag.txt / rag_en.txt / rag_ja.txt / rag_zh.txt   # 언어별 호텔 FAQ 데이터
+    ├── reservations.json              # 가상 고객 예약 데이터 (12명)
+    ├── static/
+    │   ├── language.html              # 첫 화면: 언어 선택
+    │   └── index.html                 # 채팅 UI (음성 + 타이핑, 다국어 i18n)
+    └── tests/                         # 프로토콜 단위 테스트 (GPU/API 불필요)
 ```
 
 ---
 
 ## 주요 기능
 
-- **실시간 립싱크**: 오디오에 맞춰 아바타 입 모양을 자동 생성 (25fps)
-- **음성 대화 파이프라인**: 음성 입력 → STT → LLM → TTS → 립싱크 아바타
-- **RAG 지원**: 사전 정의된 Q&A 데이터 기반 맥락 응답
-- **WebSocket 기반**: 브라우저에서 실시간 양방향 통신
+- **다국어 지원**: 접속 시 한/영/일/중 중 언어를 선택하면, 이후 UI·STT·RAG 검색·LLM
+  응답이 전부 그 언어로 동작
+- **음성 대화 + 타이핑 질문**: 마이크 대화 외에, STT/TTS/영상 생성을 건너뛰고 텍스트로만
+  빠르게 답하는 타이핑 질문 기능 제공
+- **스톡 토킹 클립 립싱크**: 응답마다 실시간 GPU 립싱크 추론을 돌리는 대신, 미리 만들어둔
+  '말하는' 클립을 오디오 길이에 맞춰 재사용 (지연을 초 단위에서 수십 ms로 단축)
+- **임베딩 기반 RAG**: 문자열 유사도가 아닌 의미 기반 검색으로 호텔 FAQ에 답변
+- **예약 조회(체크인 정보)**: 발화에 등록된 고객 이름이 나오면 실제 예약 데이터(체크인/
+  체크아웃/숙박일수/객실 등)로 답변, 이름을 반복하지 않는 후속 질문도 이어서 처리
+- **자동 성능 평가**: 정답률·검색 정확도·응답 지연시간(평균/percentile)·예약 조회
+  정확도 등을 자동으로 측정하는 스크립트 포함
 
 ---
 
 ## 시스템 요구사항
 
-- Python 3.10+
-- CUDA 11.7+ (GPU 필수)
+- Python 3.10
+- CUDA 지원 GPU (RTX 3080 12GB 이상 권장)
 - FFmpeg
+- OpenAI API 키
 
 ---
 
@@ -49,12 +64,15 @@
 
 ### 1. Conda 환경 생성
 
+Anaconda 기본 채널은 최신 conda에서 이용약관(ToS) 동의를 요구할 수 있습니다.
+동의 절차 없이 진행하려면 conda-forge 채널을 씁니다.
+
 ```bash
-conda create -n musetalk python=3.10
+conda create -n musetalk -c conda-forge --override-channels python=3.10
 conda activate musetalk
 ```
 
-### 2. PyTorch 설치
+### 2. PyTorch 설치 (MuseTalk 호환 버전 고정)
 
 ```bash
 pip install torch==2.0.1 torchvision==0.15.2 torchaudio==2.0.2 \
@@ -67,6 +85,9 @@ pip install torch==2.0.1 torchvision==0.15.2 torchaudio==2.0.2 \
 pip install -r MuseTalk/requirements.txt
 pip install -U openmim
 mim install mmengine mmcv==2.0.1 mmdet==3.1.0 mmpose==1.1.0
+
+# setuptools 81 이상이면 pkg_resources가 빠져 mmpose 로딩이 실패한다.
+pip install "setuptools<81"
 ```
 
 ### 4. 모델 가중치 다운로드
@@ -81,24 +102,51 @@ sh MuseTalk/download_weights.sh
 pip install -r voice-chatbot/requirements.txt
 ```
 
-### 6. 환경 변수 설정
+> `TTS`(Coqui) 패키지는 코드에서 쓰지 않으니 추가로 설치하지 마세요 - 설치하면
+> pip가 의존성 해결 과정에서 torch를 최신 버전으로 끌어올려 위 2번에서 고정한
+> cu118 버전과 충돌합니다.
+
+### 6. faster-whisper GPU 실행에 필요한 CUDA 12 라이브러리
+
+STT(faster-whisper)의 GPU 백엔드는 CUDA 12용 cuBLAS/cuDNN이 필요합니다
+(torch는 cu118을 쓰지만 이건 별개로 필요).
+
+```bash
+pip install nvidia-cublas-cu12 nvidia-cudnn-cu12
+```
+
+실행 시 아래 경로를 `LD_LIBRARY_PATH`에 넣어야 합니다 (실행 명령 참고).
+
+### 7. 환경 변수 설정
 
 ```bash
 cp voice-chatbot/.env.example voice-chatbot/.env
-# .env 파일에 OpenAI API 키를 입력하세요
+# .env 파일에 OPENAI_API_KEY를 입력하세요
+```
+
+### 8. 다국어 RAG 데이터 준비 (최초 1회)
+
+```bash
+cd voice-chatbot
+python translate_rag.py          # rag.txt를 rag_en.txt / rag_ja.txt / rag_zh.txt로 번역
+python generate_reservations.py  # 가상 고객 예약 데이터(reservations.json) 생성
 ```
 
 ---
 
 ## 실행
 
-### 음성 챗봇
-
 ```bash
 cd voice-chatbot
-python main.py
-# 브라우저에서 http://localhost:8000 접속
+NV=$(python -c "import nvidia; print(nvidia.__path__[0])")
+LD_LIBRARY_PATH="$NV/cublas/lib:$NV/cudnn/lib" python main.py
 ```
+
+브라우저에서 `http://localhost:8000` 접속 → 언어 선택 화면(`/`)에서 언어를 고르면
+`/chat?lang=ko`(선택한 언어) 채팅 화면으로 이동합니다.
+
+최초 기동 시 아바타 전처리와 스톡 토킹 클립 생성이 진행되어 1~2분 정도 걸릴 수
+있습니다(캐시가 만들어지면 이후 재시작은 몇 초 안에 끝납니다).
 
 ### MuseTalk 단독 추론
 
@@ -111,20 +159,86 @@ sh inference.sh v1.5 normal
 
 ## 파이프라인
 
+**음성 경로**
 ```
-브라우저 (마이크 입력)
-    ↓ WebSocket
-STT (Whisper) → 텍스트 변환
-    ↓
-RAG 컨텍스트 검색
-    ↓
-LLM (GPT-4o-mini) → 응답 생성
-    ↓
-TTS (OpenAI) → 음성 합성
-    ↓
-MuseTalk → 립싱크 프레임 생성
-    ↓
-브라우저 Canvas 렌더링 + 오디오 재생
+브라우저(마이크) → STT(faster-whisper, 선택한 언어)
+    → RAG 검색(임베딩 유사도) + 예약 조회(이름 인식) → LLM(GPT-4o-mini, 선택한 언어로 응답)
+    → 문장별 TTS(OpenAI) → 스톡 토킹 클립(오디오 길이에 맞춰 재생) → 브라우저(영상+음성)
+```
+
+**타이핑 경로** (`static/index.html`의 텍스트 입력창)
+```
+브라우저(타이핑) → RAG 검색 + 예약 조회 → LLM → 브라우저(텍스트만, 영상/음성 없음)
+```
+
+두 경로 모두 같은 RAG 검색·LLM·예약 조회 로직을 공유합니다.
+
+---
+
+## 다국어 지원
+
+- `/`에서 한/영/일/중 중 언어를 선택하면 `lang` 파라미터로 채팅 페이지에 전달됩니다.
+- UI 문구는 `static/index.html`의 `I18N` 객체에서 언어별로 관리합니다.
+- 서버는 접속 시 `set_language` 메시지로 언어를 전달받아, 그 언어의 RAG 파일
+  (`rag_<lang>.txt`)·LLM 응답 언어·STT 인식 언어를 전환합니다.
+- RAG 데이터를 수정했다면 `python translate_rag.py`를 다시 실행해 번역 파일을
+  갱신하세요.
+
+## 예약 조회(체크인 정보) 기능
+
+- `reservations.json`에 가상 고객 12명의 예약/체크인 정보가 들어 있습니다
+  (스테이네오 체크인 API 명세의 필드 구조를 따름).
+- 발화에 등록된 고객 이름이 나오면 `reservations.py`가 해당 고객의 실제
+  예약 데이터를 찾아 LLM 컨텍스트로 전달합니다.
+- 한 번 이름이 확인되면 세션에 기억해, 이름을 반복하지 않는 후속 질문
+  ("그럼 며칠 묵어요?" 등)에도 같은 고객 기준으로 답합니다("초기화" 시 리셋).
+- 등록되지 않은 이름은 예약 정보를 지어내지 않고 정중히 추가 정보를 요청합니다.
+- 고객 명단/날짜를 바꾸려면 `generate_reservations.py`를 수정 후 재실행하세요.
+
+---
+
+## 성능 평가
+
+서버가 `localhost:8000`에 떠 있는 상태에서 실행합니다.
+
+```bash
+cd voice-chatbot
+
+# 번역/RAG 성능 (정답률, 검색 정확도, 응답 지연시간)
+python evaluate.py --lang ko   # ko/en/ja/zh 중 선택
+python evaluate.py --lang en --task newblanc_room,newblanc_facility  # 카테고리 필터
+python evaluate.py --lang ja --limit 10                              # 문항 수 제한
+
+# 예약 조회 성능 (이름 인식률, 데이터 정확도, 멀티턴 유지율, 미등록 고객 환각 의심률)
+python evaluate_reservations.py
+```
+
+결과는 `eval_results_<lang>.json`, `eval_reservations_results.json`에 저장됩니다.
+
+**최근 실측 결과 (2026-09-06, 뉴 블랑 FAQ 57문항 기준)**
+
+| 언어 | 정답률 | 검색 정확도 | 평균 응답시간 |
+|---|---:|---:|---:|
+| 한국어 | 94.7% | 96.5% | 1.15초 |
+| 영어 | 91.2% | 100% | 1.12초 |
+| 일본어 | 98.2% | 100% | 1.02초 |
+| 중국어 | 91.2% | 100% | 0.98초 |
+
+예약 조회: 이름 인식률/데이터 정확도/멀티턴 유지율 100%, 미등록 고객 환각 의심률 0%,
+평균 응답시간 0.82초.
+
+> BLEU는 이 시스템(참고 답변을 그대로 옮기지 않고 자기 말로 요약하도록 설계됨)에는
+> 적합하지 않아 지표에서 제외했습니다 - 표현이 다르면 내용이 맞아도 n-gram이 거의
+> 안 겹쳐 지표가 무의미해집니다. 정답 여부는 LLM 채점(의미 일치)으로 판단합니다.
+
+---
+
+## 테스트
+
+GPU와 API 없이 서버 프로토콜(문장 단위 전송, 타이핑 질문, 오류 처리)을 검증하려면:
+
+```bash
+python3 -m unittest discover -s voice-chatbot/tests -v
 ```
 
 ---
