@@ -5,3 +5,7 @@ faster-whisper
 soundfile
 numpy
 python-multipart
+python-dotenv
+pydub
+websockets
+openpyxl

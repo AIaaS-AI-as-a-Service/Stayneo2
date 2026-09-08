@@ -7,7 +7,7 @@
   3) "제 방 번호는요?" (이름 재언급 없음) - 멀티턴 유지
 그리고 등록 안 된 가짜 이름들로 환각(없는 예약 지어내기) 여부도 확인한다.
 
-사용법 (서버가 localhost:8000에 떠 있어야 함): python evaluate_reservations.py
+사용법 (서버가 localhost:8000에 떠 있어야 함, eval/ 안에서 실행): python evaluate_reservations.py
 """
 
 import asyncio
@@ -19,8 +19,9 @@ import time
 
 import websockets
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
-RESERVATIONS_PATH = os.path.join(ROOT, "reservations.json")
+ROOT = os.path.dirname(os.path.abspath(__file__))          # voice-chatbot/eval (평가 결과 저장 위치)
+APP_ROOT = os.path.dirname(ROOT)                            # voice-chatbot (앱 코드/데이터 위치)
+RESERVATIONS_PATH = os.path.join(APP_ROOT, "input", "reservations.json")
 WS_URL = "ws://localhost:8000/ws"
 
 FAKE_NAMES = ["홍길동", "김철수", "이영희", "박준형"]

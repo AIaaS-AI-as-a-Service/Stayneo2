@@ -8,12 +8,15 @@ import io
 import json
 import logging
 import os
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dotenv import load_dotenv
 from pydub import AudioSegment
 
-load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
+CHATBOT_ROOT = os.path.dirname(os.path.abspath(__file__))
+load_dotenv(os.path.join(CHATBOT_ROOT, ".env"))
+sys.path.insert(0, os.path.join(CHATBOT_ROOT, "rag"))  # rag/rag.py를 rag 모듈로 import
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
@@ -30,8 +33,6 @@ logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
 )
 logger = logging.getLogger(__name__)
-
-CHATBOT_ROOT = os.path.dirname(os.path.abspath(__file__))
 
 app = FastAPI()
 app.mount("/static", StaticFiles(directory=os.path.join(CHATBOT_ROOT, "static")), name="static")
@@ -54,13 +55,14 @@ gpu_executor = ThreadPoolExecutor(max_workers=3)
 llm_executor = ThreadPoolExecutor(max_workers=1)
 
 SUPPORTED_LANGUAGES = ("ko", "en", "ja", "zh")
+INPUT_DIR = os.path.join(CHATBOT_ROOT, "input")             # QA/체크인 데이터 (input/)
 RAG_PATHS = {
-    "ko": os.path.join(CHATBOT_ROOT, "rag.txt"),
-    "en": os.path.join(CHATBOT_ROOT, "rag_en.txt"),
-    "ja": os.path.join(CHATBOT_ROOT, "rag_ja.txt"),
-    "zh": os.path.join(CHATBOT_ROOT, "rag_zh.txt"),
+    "ko": os.path.join(INPUT_DIR, "rag.txt"),
+    "en": os.path.join(INPUT_DIR, "rag_en.txt"),
+    "ja": os.path.join(INPUT_DIR, "rag_ja.txt"),
+    "zh": os.path.join(INPUT_DIR, "rag_zh.txt"),
 }
-RESERVATIONS_PATH = os.path.join(CHATBOT_ROOT, "reservations.json")
+RESERVATIONS_PATH = os.path.join(INPUT_DIR, "reservations.json")
 
 
 @app.on_event("startup")

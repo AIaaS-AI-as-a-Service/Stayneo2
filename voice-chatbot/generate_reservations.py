@@ -1,7 +1,7 @@
 """
-스테이네오_체크인API_명세_20251014.xlsx의 필드 구조에 맞춰 가상 고객 예약 데이터를 생성한다.
+input/스테이네오_체크인API_명세_20251014.xlsx의 필드 구조에 맞춰 가상 고객 예약 데이터를 생성한다.
 (1.예약 검색 + 3.체크인 결과 조회 시트의 필드를 하나의 레코드로 합쳤다.)
-실행하면 reservations.json을 (다시) 만든다 - 고객명/날짜를 바꾸고 싶으면 여기서 수정 후 재실행.
+실행하면 input/reservations.json을 (다시) 만든다 - 고객명/날짜를 바꾸고 싶으면 여기서 수정 후 재실행.
 """
 
 import json
@@ -11,8 +11,8 @@ from datetime import date, timedelta
 
 random.seed(42)
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT_PATH = os.path.join(ROOT, "reservations.json")
+ROOT = os.path.dirname(os.path.abspath(__file__))          # voice-chatbot (코드 위치)
+OUT_PATH = os.path.join(ROOT, "input", "reservations.json")
 
 TODAY = date(2026, 9, 6)
 

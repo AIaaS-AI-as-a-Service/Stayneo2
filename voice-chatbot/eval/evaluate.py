@@ -8,7 +8,7 @@ QA 시트(rag.txt) 기준 자동 평가 스크립트.
   2. 각 paraphrase를 실행 중인 서버에 text_query로 보내 답변과 지연시간을 수집한다.
   3. RAGEngine.retrieve()를 직접 호출해 정답 항목이 실제로 검색됐는지 확인한다.
   4. LLM 채점(judge)으로 답변이 QA 시트 정답과 사실상 일치하는지 판정한다.
-  5. 5개 대표 지표를 집계해서 출력하고 상세 결과를 JSON으로 저장한다.
+  5. 5개 대표 지표를 집계해서 출력하고 상세 결과를 JSON + 엑셀(.xlsx)로 저장한다.
 
 BLEU는 이 시스템(참고 답변을 그대로 옮기지 않고 자기 말로 요약하도록 지시함)에는
 적합하지 않아 사용하지 않는다 - 표현이 달라지면 내용이 맞아도 n-gram이 거의 안 겹쳐
@@ -24,22 +24,27 @@ import json
 import os
 import re
 import statistics
+import sys
 import time
 
 import websockets
 from dotenv import load_dotenv
 from openai import OpenAI
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
-load_dotenv(os.path.join(ROOT, ".env"))
+ROOT = os.path.dirname(os.path.abspath(__file__))          # voice-chatbot/eval (평가 결과 저장 위치)
+APP_ROOT = os.path.dirname(ROOT)                            # voice-chatbot (앱 코드/데이터 위치)
+sys.path.insert(0, os.path.join(APP_ROOT, "rag"))           # rag/rag.py를 rag 모듈로 import
+INPUT_DIR = os.path.join(APP_ROOT, "input")                 # voice-chatbot/input (QA/체크인 데이터)
+load_dotenv(os.path.join(APP_ROOT, ".env"))
 
 from rag import RAGEngine  # noqa: E402  (dotenv 로드 이후 import)
+from xlsx_export import save_results_xlsx  # noqa: E402
 
 RAG_PATHS = {
-    "ko": os.path.join(ROOT, "rag.txt"),
-    "en": os.path.join(ROOT, "rag_en.txt"),
-    "ja": os.path.join(ROOT, "rag_ja.txt"),
-    "zh": os.path.join(ROOT, "rag_zh.txt"),
+    "ko": os.path.join(INPUT_DIR, "rag.txt"),
+    "en": os.path.join(INPUT_DIR, "rag_en.txt"),
+    "ja": os.path.join(INPUT_DIR, "rag_ja.txt"),
+    "zh": os.path.join(INPUT_DIR, "rag_zh.txt"),
 }
 LANGUAGE_NAMES = {"ko": "Korean", "en": "English", "ja": "Japanese", "zh": "Simplified Chinese"}
 JUDGE_MODEL = "gpt-4o-mini"
@@ -194,10 +199,14 @@ async def main():
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({"summary": summary, "results": results}, f, ensure_ascii=False, indent=2)
 
+    xlsx_path = os.path.join(ROOT, f"eval_results_{lang}.xlsx")
+    save_results_xlsx(xlsx_path, summary, results)
+
     print("\n=== 요약 ===")
     for k, v in summary.items():
         print(f"{k}: {v}")
     print(f"\n상세 결과 저장: {out_path}")
+    print(f"엑셀 결과 저장: {xlsx_path}")
 
 
 if __name__ == "__main__":

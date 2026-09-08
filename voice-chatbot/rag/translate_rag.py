@@ -11,14 +11,16 @@ import re
 from dotenv import load_dotenv
 from openai import OpenAI
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
-load_dotenv(os.path.join(ROOT, ".env"))
+ROOT = os.path.dirname(os.path.abspath(__file__))          # voice-chatbot/rag (코드 위치)
+APP_ROOT = os.path.dirname(ROOT)                            # voice-chatbot (.env 위치)
+INPUT_DIR = os.path.join(APP_ROOT, "input")                 # voice-chatbot/input (QA 데이터 위치)
+load_dotenv(os.path.join(APP_ROOT, ".env"))
 
-RAG_PATH = os.path.join(ROOT, "rag.txt")
+RAG_PATH = os.path.join(INPUT_DIR, "rag.txt")
 TARGETS = {
-    "en": ("English", os.path.join(ROOT, "rag_en.txt")),
-    "ja": ("Japanese", os.path.join(ROOT, "rag_ja.txt")),
-    "zh": ("Simplified Chinese", os.path.join(ROOT, "rag_zh.txt")),
+    "en": ("English", os.path.join(INPUT_DIR, "rag_en.txt")),
+    "ja": ("Japanese", os.path.join(INPUT_DIR, "rag_ja.txt")),
+    "zh": ("Simplified Chinese", os.path.join(INPUT_DIR, "rag_zh.txt")),
 }
 SYSTEM_TEMPLATES = {
     "en": "Use the Q/A context below to complete a customer-service reply about New Blanc Hotel ({label}).",

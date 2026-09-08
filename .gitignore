@@ -46,7 +46,15 @@ Thumbs.db
 
 # 평가 결과 산출물 (재실행하면 다시 생성됨)
 eval_results*.json
+eval_results*.xlsx
 eval_reservations_results.json
+eval_reservations_results.xlsx
+eval_voice_results*.json
+eval_voice_results*.xlsx
+
+# 음성 평가용 합성 오디오 (generate_eval_audio.py로 재생성됨 / tts_neural.zip 압축 해제 결과)
+voice-chatbot/eval/eval_audio/
+voice-chatbot/eval/eval_audio_neural/
 
 # RAG 임베딩 캐시 (rag.txt 내용 해시로 자동 재생성됨)
 *.embcache.pkl
